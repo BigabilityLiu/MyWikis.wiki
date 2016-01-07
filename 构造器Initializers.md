@@ -8,25 +8,26 @@
 类的实例也可以通过定义析构器(deinitializer) `e.g. deinit{}`在实例释放之前执行特定的清除工作。
 
 ###默认构造器：如果没有自定义构造器，类和结构体会有默认构造器
-类的默认构造器有默认值。<br>
+####类的默认构造器
 ```Swift
 class ShoppingListItem {
     var name: String?
     var quantity = 1
 }
-var item = ShoppingListItem()
+var item = ShoppingListItem()//item的name值默认为nil，quantity值默认为1
 ```
-<br>由于ShoppingListItem类中的所有属性都有默认值，且它是没有父类的基类，它将自动获得一个可以为所有属性设置默认值的默认构造器（尽管代码中没有显式为name属性设置默认值，但由于name是可选字符串类型，它将默认设置为nil）。<br>
-结构体的默认构造器没有默认值。如果结构体没有提供自定义的构造器，它们将自动获得一个逐一成员构造器，即使结构体的存储型属性没有默认值。例如下面<br>
-###值类型的构造器代理
-构造器代理的实现规则和形式在值类型和类类型中有所不同。值类型（结构体和枚举类型）不支持继承，所以构造器代理的过程相对简单.<br>
+1.类的默认构造器就一个 `init(){}`<br>
+2.类的默认构造器有默认值。<br>
+####值类型的默认构造器
 ```Swift
 struct Size {
     var width = 0.0, height = 0.0
 }
-let twoByTwo = Size(width: Double, height: Double)
+let size1= Size()//默认构造器1
+let size2= Size(width: 自定义值1, height: 自定义值2)//默认构造器2
 ```
-<br>
+1.如果没有给结构体定义构造器，他会有两个默认构造器<br>
+2.结构体的默认构造器没有默认值，所以在使用时候得加上自定义值。如果结构体没有提供自定义的构造器，它们将自动获得一个逐一成员构造器，即使结构体的存储型属性没有默认值。例如下面<br>
 ```Swift
 struct Size {
     var width = 0.0, height = 0.0
@@ -48,5 +49,170 @@ let rect1 = Rect(center: Point(x: 2, y: 4), size: Size())//(2,4,0,0)
 ```
 ###类的继承和构造过程
 类里面的所有存储型属性——包括所有继承自父类的属性——都必须在构造过程中设置初始值。<br>
-Swift 为类类型提供了两种构造器来确保实例中所有存储型属性都能获得初始值，它们分别是指定构造器和便利构造器。
-[指定构造器和便利构造器](http://wiki.jikexueyuan.com/project/swift/chapter2/14_Initialization.html)
+Swift 为类类型提供了两种构造器，它们分别是指定构造器和便利构造器。<br>
+关于两者的关系可以由下可知：
+* 指定构造器必须总是向上代理
+* 便利构造器必须总是横向代理
+###类的构造器的继承和重写
+当你在编写一个和父类中已有的构造器时(指定构造器)，你实际上是在重写父类的这个指定构造器。因此，你必须在定义子类构造器时带上override修饰符。即使你重写的是系统自动提供的默认构造器，也需要带上override修饰符.比如
+```Swift
+class Vehicle {
+    var numberOfWheels = 0
+    var description: String {
+        return "\(numberOfWheels) wheel(s)"
+    }
+}
+```
+Vehicle的默认构造器时`init(){}`<br>
+```Swift
+class Bicycle : Vehicle {
+    override init() {
+        super.init()
+        numberOfWheels = 2
+    }
+}
+```
+这时定义了一个Bicycle继承自Vehicle，所以要重写构造器，加上`override`和`super.init()`输出结果为
+```Swift
+let vehicle = Vehicle()
+print(vehicle.description)//0 wheel(s)
+let bike = Bicycle()
+print(bike.description)//2 wheel(s)
+```
+###便利构造器
+当没有定义便利构造器时候，是这样的
+```Swift
+class Food {
+    var name: String
+    init(name: String) {
+        self.name = name
+    }
+let food = Food(name: String）
+}
+```
+只有一种构造器，且必须在`name:`后面写入一个`String`类型的值<br>
+当定义了便利构造器后
+```Swift
+class Food {
+    var name: String
+    init(name: String) {
+        self.name = name
+    }
+    convenience init() {
+        self.init(name: "还没有名字")
+    }
+}
+let food1 = Food()
+let food2 = Food(name: "meat")
+print(food1.name)//还没有名字
+print(food2.name)//meat
+```
+有了两种构造器，第一种`Food()`因为没有给name传值，所以便利构造器自动给name补充上`还没有名字`，第二种构造器就是`Food(name: "meat")`，自动手动给name赋值。<br>
+现在再定义一个RecipeIngredient继承自Food
+```Swift
+class RecipeIngredient: Food {
+    var quantity: Int
+    init(name: String, quantity: Int) {
+        self.quantity = quantity
+        super.init(name: name)
+    }
+    override convenience init(name: String) {
+        self.init(name: name, quantity: 1)
+    }
+}
+let oneMysteryItem = RecipeIngredient()//(name:"还没有名字",quantity:1)
+let oneBacon = RecipeIngredient(name: "Bacon")//(name:"Bacon",quantity:1)
+let sixEggs = RecipeIngredient(name: "Eggs", quantity: 6)//(name:"Eggs",quantity:6)
+```
+RecipeIngredient类拥有一个指定构造器`init(name: String, quantity: Int)`，它可以用来填充RecipeIngredient实例的所有属性值。这个构造器一开始先将传入的quantity参数赋值给quantity属性，这个属性也是唯一在RecipeIngredient中新引入的属性。随后，构造器向上代理到父类Food的`init(name: String)`。<br>
+RecipeIngredient还定义了一个便利构造器`init(name: String)`，它只通过name来创建RecipeIngredient的实例。这个便利构造器假设任意RecipeIngredient实例的quantity为1。这个便利构造器只是简单地横向代理到类中的指定构造器，并为quantity参数传递1。<br>
+注意，RecipeIngredient的便利构造器`init(name: String)`使用了跟Food中指定构造器`init(name: String)`相同的参数。由于这个便利构造器重写了父类的指定构造器init(name: String)，因此必须在前面使用override修饰符。<br>
+###可失败构造器
+```Swift
+struct Animal {
+    let species: String
+    init?(species: String) {
+        if species.isEmpty { return nil }
+        self.species = species
+    }
+}
+let anonymousCreature = Animal(species: "")
+// anonymousCreature 的类型是 Animal?, 而不是 Animal
+if anonymousCreature == nil {
+    print("The anonymous creature could not be initialized")
+// 打印 "The anonymous creature could not be initialized"
+}
+```
+####枚举类型的可失败构造器
+```Swift
+enum TemperatureUnit {
+    case Kelvin, Celsius, Fahrenheit
+    init?(symbol: Character) {
+        switch symbol {
+        case "K":
+            self = .Kelvin
+        case "C":
+            self = .Celsius
+        case "F":
+            self = .Fahrenheit
+        default:
+            return nil
+        }
+    }
+}
+let unknownUnit = TemperatureUnit(symbol: "X")
+if unknownUnit == nil {
+    print("This is not a defined temperature unit, so initialization failed.")
+}
+// 打印 "This is not a defined temperature unit, so initialization failed."
+```
+####带原始值的枚举类型的可失败构造器
+```Swift
+enum TemperatureUnit: Character {
+    case Kelvin = "K", Celsius = "C", Fahrenheit = "F"
+}
+let unknownUnit = TemperatureUnit(rawValue: "X")
+if unknownUnit == nil {
+    print("This is not a defined temperature unit, so initialization failed.")
+}
+// 打印 "This is not a defined temperature unit, so initialization failed."
+```
+带原始值的枚举类型会自带一个可失败构造器init?(rawValue:)，该可失败构造器有一个名为rawValue的参数，其类型和枚举类型的原始值类型一致，如果该参数的值能够和某个枚举成员的原始值匹配，则该构造器会构造相应的枚举成员，否则构造失败。
+###必要构造器
+在类的构造器前添加required修饰符表明所有该类的子类都必须实现该构造器：
+```Swift
+class SomeClass {
+    required init() {
+        // 构造器的实现代码
+    }
+}
+```
+在子类重写父类的必要构造器时，必须在子类的构造器前也添加required修饰符，表明该构造器要求也应用于继承链后面的子类。在重写父类中必要的指定构造器时，不需要添加override修饰符：
+```Swift
+class SomeSubclass: SomeClass {
+    required init() {
+        // 构造器的实现代码
+    }
+}
+```
+###通过闭包或函数设置属性的默认值
+例如
+```Swift
+struct Checkerboard {
+    let boardColors: [Bool] = {
+        var temporaryBoard = [Bool]()
+        var isBlack = false
+        for i in 1...10 {
+            for j in 1...10 {
+                temporaryBoard.append(isBlack)
+                isBlack = !isBlack
+            }
+            isBlack = !isBlack
+        }
+        return temporaryBoard
+    }()
+    func squareIsBlackAtRow(row: Int, column: Int) -> Bool {
+        return boardColors[(row * 10) + column]
+    }
+}
+```
