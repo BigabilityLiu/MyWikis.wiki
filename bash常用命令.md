@@ -1,5 +1,5 @@
 ##CocoaPods安装与使用
-
+###CocoaPods安装
 移除现有Ruby默认源
 ```ruby
 gem sources --remove https://rubygems.org/
@@ -28,6 +28,7 @@ pod setup
 ```ruby
 sudo gem update --system
 ```
+###CocoaPods管理第三方库
 新建工程，并在终端用cd指令到文件夹内
 ```ruby
 pod search 第三仓库网址
