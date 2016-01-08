@@ -19,7 +19,7 @@ sudo gem install cocoapods
 ```
  备注：苹果系统升级 OS X EL Capitan 后改为 
 ```ruby
-sudo gem install -n /usr/local/bin cocoa pods
+sudo gem install -n /usr/local/bin cocoapods
 ```
 ```ruby
 pod setup
