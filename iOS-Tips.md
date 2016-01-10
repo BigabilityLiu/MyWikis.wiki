@@ -1,0 +1,17 @@
+#iOS Tips
+
+##在弹出的键盘上添加一个自定义view
+当点击textField或者textView之后，会自动出现键盘，如果你想在键盘前添加一个自定义view的话，直接self.view.addSubview()添加可不行，因为键盘所在的UIWindow和View所在的UIView不再一个层面上，键盘的UIWindow在上方，所以你即使添加在UIView添加view 也会被键盘遮住
+所以正确的方法是，先找到键盘所在的UIWindow，然后添加自定义view，代码如下：
+
+```Objective-C
+for window in UIApplication.sharedApplication().windows
+{
+if window.isKindOfClass(NSClassFromString("UIRemoteKeyboardWindow")!){
+frontView = UIView(frame: CGRectMake(0,self.view.frame.height - 232, self.view.frame.width,300))
+frontView.backgroundColor = UIColor.whiteColor()
+window.addSubview(frontView)
+}
+}
+
+```
