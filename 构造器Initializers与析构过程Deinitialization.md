@@ -78,6 +78,12 @@ let bike = Bicycle()
 print(bike.description)//2 wheel(s)
 ```
 ###便利构造器
+```Swift
+convenience init(){
+    super.init()
+}
+```
+***便利构造器最后必须得调用指定构造器，也就是super.init()***<br>
 当没有定义便利构造器时候，是这样的
 ```Swift
 class Food {
