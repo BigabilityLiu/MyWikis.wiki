@@ -120,15 +120,34 @@ class HTTPClient {
     }
 }
 ```
-PersistencyManager将登录成狗与否数据通过广播发送出去ViewController接受处理，其他常用数据分析后存入本地
+PersistencyManager将登录成功与否数据通过广播发送出去ViewController接受处理，如果登录成功将用户常用数据存入NSUserDefaults
 ```swift
-class PersistencyManager: NSObject {    
+class PersistencyManager: NSObject {
+    
     func loginOnlineUser(loginResults:NSArray){
         let comment = loginResults[0]["comment"] as! String
         //将登录结果通过广播发送
         NSNotificationCenter.defaultCenter().postNotificationName("LoginActionHasFinished", object: self, userInfo: ["comment":comment])
+        if comment == "login_success"{
+            //将用户信息存入NSUserDefaults
+            let onlineUser = OnlineUser(code: loginResults[1][0][0] as! String, name: loginResults[1][0][1]! as! String, teamCode: loginResults[1][0][2]! as! String, job: loginResults[1][0][3]!  as! String, depaCode: loginResults[1][0][4]! as! String, depaName: (loginResults[1][0][5] as? String)!)
+            //转换为NSDate
+            let onlineUserDate: NSData = NSKeyedArchiver.archivedDataWithRootObject(onlineUser)
+            let user: NSUserDefaults = NSUserDefaults.standardUserDefaults()
+            user.setObject(onlineUserDate, forKey: "onlineUser")
+        }
     }
 }
 ```
+取出NSUserDefaults的数据
 ```swift
+func test(){
+        let user = NSUserDefaults.standardUserDefaults()
+        if(user.objectForKey("onlineUser") != nil){
+            let onlineUserData:NSData = user.objectForKey("onlineUser") as! NSData
+            let onlineUser: OnlineUser = NSKeyedUnarchiver.unarchiveObjectWithData(onlineUserData) as! OnlineUser
+            print(onlineUser.description)
+        }else{
+        }
+    }
 ```
