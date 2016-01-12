@@ -53,3 +53,4 @@ pod update
 pod install --no-repo-update
 pod update --no-repo-update
 ```
+然后打开项目，｀import XXX｀然后编译一下就可以使用了
