@@ -42,3 +42,12 @@ UIView.animateWithDuration(1.5, delay: 0.3, options: .CurveEaseInOut, animations
 ```swift
 loginButton.layer.borderColor = UIColor.whiteColor().CGColor
 ```
+###广播的发送接收与销毁
+```swift
+//发送
+NSNotificationCenter.defaultCenter().postNotificationName("LoginActionHasFinished", object: self, userInfo: ["comment":comment])
+//接收
+NSNotificationCenter.defaultCenter().addObserver(self, selector: "loginOrNot:", name: "LoginActionHasFinished", object: nil)
+//销毁
+NSNotificationCenter.defaultCenter().removeObserver(self)
+```
