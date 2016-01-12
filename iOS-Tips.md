@@ -48,6 +48,87 @@ loginButton.layer.borderColor = UIColor.whiteColor().CGColor
 NSNotificationCenter.defaultCenter().postNotificationName("LoginActionHasFinished", object: self, userInfo: ["comment":comment])
 //接收
 NSNotificationCenter.defaultCenter().addObserver(self, selector: "loginOrNot:", name: "LoginActionHasFinished", object: nil)
+//处理广播内容
+func loginOrNot(notification:NSNotification){
+        let comment = notification.userInfo!["comment"] as! String
+        print(comment)
+    }
 //销毁
 NSNotificationCenter.defaultCenter().removeObserver(self)
+```
+###登录界面三层架构举例说明
+首先是ViewController层,调用LibrayAPI里面的单例连接方法，同时添加一个接受广播接受，当其他层处理完成后返回一个String，根据String数据判断登录与否
+```swift
+    @IBAction func login(sender: AnyObject) {
+        LibraryAPI.sharedInstance.login(usernameTextField.text!, password: passwordTextField.text!)
+        NSNotificationCenter.defaultCenter().addObserver(self, selector: "loginOrNot:", name: "LoginActionHasFinished", object: nil)    
+    }
+    func loginOrNot(notification:NSNotification){
+        let comment = notification.userInfo!["comment"] as! String
+        print(comment)
+    }
+    override func viewDidDisappear(animated: Bool) {
+        super.viewDidDisappear(true)
+        NSNotificationCenter.defaultCenter().removeObserver(self)
+    }
+```
+然后是API层，主要动作时，把数据传给HTTPClient进行网络连接，把处理结果通过回调callback接受回来，再传给数据持久操作层PersistencyManager处理
+```swift
+class LibraryAPI: NSObject {
+    private let persistencyManager: PersistencyManager
+    private let httpClient: HTTPClient
+    private let isOnline: Bool
+    //创建一个单例
+    class var sharedInstance: LibraryAPI {
+        struct Singleton {
+            static let instance = LibraryAPI()
+        }
+        return Singleton.instance
+    }   
+    override init() {
+        persistencyManager = PersistencyManager()
+        httpClient = HTTPClient()
+        isOnline = false
+    }
+    func login(username:String,password:String){
+        let plusUrl = "AuthUserSevice"
+        let parameters = ["action":"ios_login","username":username,"password":password]
+        httpClient.postRequest(plusUrl, parameters: parameters) { (results) -> Void? in
+            self.persistencyManager.loginOnlineUser(results as! NSArray)
+        }
+    }
+    
+}
+```
+HTTPClient接受数据，连接请求后把数据传回给API
+```swift
+class HTTPClient {
+    //初始服务器连接地址
+    let initialUrl = "服务器网址"
+    func postRequest(plusUrl: String,parameters: [String : AnyObject]?,callback: ((result: AnyObject?) -> Void?)?){
+        let url:URLStringConvertible = NSURL(string: initialUrl + plusUrl)!
+        Alamofire.request(.POST, url, parameters:parameters).responseJSON { (resp) -> Void in
+            if(resp.result.error != nil){
+                print("链接失败:\(resp.result.error)")
+            }else{
+                print("HTTPClient:")
+                print("连接成功")
+                let JSON = resp.result.value
+                callback!(result: JSON)
+            }
+        }
+    }
+}
+```
+PersistencyManager将登录成狗与否数据通过广播发送出去ViewController接受处理，其他常用数据分析后存入本地
+```swift
+class PersistencyManager: NSObject {    
+    func loginOnlineUser(loginResults:NSArray){
+        let comment = loginResults[0]["comment"] as! String
+        //将登录结果通过广播发送
+        NSNotificationCenter.defaultCenter().postNotificationName("LoginActionHasFinished", object: self, userInfo: ["comment":comment])
+    }
+}
+```
+```swift
 ```
