@@ -24,3 +24,17 @@ do{
                     print(err)
                 }
 ```
+###添加背景模糊效果
+```swift
+        let blurEffect = UIBlurEffect(style: .Dark)
+        let blurView = UIVisualEffectView(effect: blurEffect)
+        blurView.frame.size = self.view.frame.size
+```
+###添加动画
+```swift
+UIView.animateWithDuration(1.5, delay: 0.3, options: .CurveEaseInOut, animations: { () -> Void in
+            self.stackView.alpha = 1
+            self.backgroudImageView.addSubview(blurView)
+            }, completion: nil)
+```
+1.5指动画持续时间，0.3指动画开始延迟时间
