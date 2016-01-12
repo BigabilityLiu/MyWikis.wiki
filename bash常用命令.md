@@ -24,27 +24,32 @@ sudo gem install -n /usr/local/bin cocoapods
 ```ruby
 pod setup
 ```
-更新gem
+如果你的 gem 太老，可能也会有问题，可以尝试用如下命令升级 gem
 ```ruby
 sudo gem update --system
 ```
 ###CocoaPods管理第三方库
-新建工程，并在终端用cd指令到文件夹内
-```ruby
-pod search 第三仓库网址
-```
-新建文件 vim “Podfile”，
-```ruby
-vim Podfile
-```
-写入以下内容并保存 小提示：（终端vim文件 按 i 可编辑 ，esc 退出编辑，：wq  可保存退出）
-```ruby
-platform:ios, '6.0'   
 
-pod 'AFNetworking', '~> 2.3.1'    <-------第三方
-```
-导入第三方库
+在工程根目录新建 “Podfile”文件<br>
+写入以下内容并保存 
 ```ruby
+source 'https://github.com/CocoaPods/Specs.git'
+platform :ios, '8.0'
+use_frameworks!
+
+pod 'Alamofire'
+```
+然后cd进工程目录，执行导入第三方库
+```ruby
+cd "your project home"
 pod install
 ```
-退出终端
+更新
+```swift
+pod update
+```
+不重复导入或者更新
+```swift
+pod install --no-repo-update
+pod update --no-repo-update
+```
