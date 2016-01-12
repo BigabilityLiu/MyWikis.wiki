@@ -38,3 +38,7 @@ UIView.animateWithDuration(1.5, delay: 0.3, options: .CurveEaseInOut, animations
             }, completion: nil)
 ```
 1.5指动画持续时间，0.3指动画开始延迟时间
+###将UIColor()转换为CGColor()
+```swift
+loginButton.layer.borderColor = UIColor.whiteColor().CGColor
+```
