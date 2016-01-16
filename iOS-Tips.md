@@ -88,3 +88,15 @@ let predicate = NSPredicate(format: name IN {'Tacmk','Jack Tomphon'})
 ```swift
 let predicate = NSPredicate(format: age BETWEEN { %@ , %@ }, NSNumber(int: 24),NSNumber(int: 25))
 ```
+###导航栏标题
+不是以下几种
+```swift
+self.navigationController?.navigationItem.title = "查 找"
+self.navigationController?.title = "查 找"
+self.navigationController?.navigabar....
+```
+而是
+```swift
+self.title = "查 找"
+self.navigationItem.title = "查 找"
+```
