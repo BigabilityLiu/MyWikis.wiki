@@ -56,3 +56,35 @@ func loginOrNot(notification:NSNotification){
 //销毁
 NSNotificationCenter.defaultCenter().removeObserver(self)
 ```
+###NSPredicatee谓词🔍
+####在CoreData中的简单使用
+```swift
+do{
+       let fetchRequest = NSFetchRequest(entityName: "Employee")
+       fetchRequest.predicate = NSPredicate(format: "deptName = %@","信息技术部")
+       let results = try managedContext.executeFetchRequest(fetchRequest) as! [Employee]
+       if results.count > 0{
+          print(results)
+       }
+   }catch let error as NSError{
+       print("获取通讯录数据出错: \(error)")
+}
+```
+####把一个数组通过过滤得到另外一个数组
+名字以"刘"开头或者工号以"11"开头
+```swift
+let predicate = NSPredicate(format: "name CONTAINS %@ || code BEGINSWITH %@","刘","11")
+let results = originalArray.filteredArrayUsingPredicate(predicate)
+```
+符合正则表达式
+```swift
+let predicate = NSPredicate(format: name MATCHES 'T[a-z]*k')
+```
+符合其中的一个
+```swift
+let predicate = NSPredicate(format: name IN {'Tacmk','Jack Tomphon'})
+```
+在两者之间
+```swift
+let predicate = NSPredicate(format: age BETWEEN { %@ , %@ }, NSNumber(int: 24),NSNumber(int: 25))
+```
