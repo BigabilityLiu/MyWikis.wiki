@@ -54,3 +54,16 @@ pod install --no-repo-update
 pod update --no-repo-update
 ```
 然后打开项目，｀import XXX｀然后编译一下就可以使用了
+##Jekyll
+安装
+```sudo
+gem install jekyll
+```
+如果你遇到下面这个问题(貌似OS X EL Capitan常常遇到)
+```sudo
+You don't have write permissions for the /Library/Ruby/Gems/2.0.0 directory. 
+```
+请使用这一条命令👇
+```sudo
+sudo gem install -n /usr/local/bin jekyll
+```
