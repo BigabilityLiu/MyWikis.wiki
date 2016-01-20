@@ -91,3 +91,5 @@
         self.dismissViewControllerAnimated(true, completion: nil)
     }
 ```
+Genuis!<br>
+其实虽然功能是完成了，但是其实是七拼八凑糊泥墙糊上去的，还存在一些问题，等我有很好的方法了会补充，如果你有好的办法赶紧告诉我吧。😄
