@@ -100,3 +100,17 @@ self.navigationController?.navigabar....
 self.title = "查 找"
 self.navigationItem.title = "查 找"
 ```
+###转场传值
+```swift
+func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
+        self.performSegueWithIdentifier("ShowEmployeeInfoSegue", sender: self.tableView.indexPathForSelectedRow)
+    }
+    
+    override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+        if segue.identifier == "ShowEmployeeInfoSegue"{
+            let employeeInfoVC = segue.destinationViewController as! EmployeeInfoViewController
+            employeeInfoVC.employee = departmentList[sender!.section][sender!.row] as! Employee
+        }
+    }
+```
+sender可以存入要交互的控件信息`sender: self.tableView.indexPathForSelectedRow`
