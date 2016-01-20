@@ -37,3 +37,57 @@
         }
     }
 ```
+### vc1和vc2的转场问题解决了，但是现在又多了一种跟复杂的情况，v2中又个searchBar，v3是v2的搜索结果ResultstableViewController，v3时没有导航器的，现在的需求是，在v3中点击cell同样转场到v1中，应该怎么做
+```swift
+    override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
+        print(indexPath.row)
+        let employeeInfoVC = UIStoryboard(name: "Main", bundle: NSBundle.mainBundle()).instantiateViewControllerWithIdentifier("EmployeeInfoViewController")
+        let segue = UIStoryboardSegue(identifier: "ShowEmployeeInfoSegue", source: self, destination: employeeInfoVC)
+        self.prepareForSegue(segue, sender: self.tableView.indexPathForSelectedRow)
+    }
+    
+    override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+        if segue.identifier == "ShowEmployeeInfoSegue"{
+            print("ShowEmployeeInfoSegue")
+            let employeeInfoVC = segue.destinationViewController as! EmployeeInfoViewController
+            employeeInfoVC.employee = filterArray[sender!.row] as! Employee
+            //因为这个vc是没有navigationController的，所以此方法无效
+//            self.navigationController?.pushViewController(employeeInfoVC, animated: true)
+            //这个可以正常转场，可是转场过去没有导航器啊！回不来啊！
+            self.presentViewController(employeeInfoVC, animated: true, completion: nil)
+        }
+    }
+```
+怎么办怎么办，要不手动加一个吧,经过测试后得到下面这个最佳办法
+```swift
+    override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+        if segue.identifier == "ShowEmployeeInfoSegue"{
+            let employeeInfoVC = segue.destinationViewController as! EmployeeInfoViewController
+            employeeInfoVC.employee = filterArray[sender!.row] as! Employee
+            //手动添加个控制器
+            let navc = UINavigationController(rootViewController: employeeInfoVC)
+            //从控制器跳转过去
+            self.presentViewController(navc, animated: true, completion: nil)
+        }
+    }
+```
+终于转场成功了，而且导航栏和数据都跳转成功哦<br>
+但是，又是但是，v3里虽然又导航起，但是没有返回按钮啊，好吧，机智的我又想出了下面这个办法<br>
+```swift
+    override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+        if segue.identifier == "ShowEmployeeInfoSegue"{
+            let employeeInfoVC = segue.destinationViewController as! EmployeeInfoViewController
+            employeeInfoVC.employee = filterArray[sender!.row] as! Employee
+            let navc = UINavigationController(rootViewController: employeeInfoVC)
+            self.presentViewController(navc, animated: true, completion: nil)
+            //手动加个返回器，冒牌的<好假好吗
+            employeeInfoVC.navigationItem.leftBarButtonItem = UIBarButtonItem(title: "<通讯录", style: UIBarButtonItemStyle.Plain, target: employeeInfoVC, action: "back")
+        }
+    }
+```
+然后在v3控制器中，也就是EmployeeInfoViewController中加个返回方法
+```swift
+    func back(){
+        self.dismissViewControllerAnimated(true, completion: nil)
+    }
+```
