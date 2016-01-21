@@ -37,7 +37,7 @@
         }
     }
 ```
-### vc1和vc2的转场问题解决了，但是现在又多了一种跟复杂的情况，v2中又个searchBar，v3是v2的搜索结果ResultstableViewController，v3时没有导航器的，现在的需求是，在v3中点击cell同样转场到v1中，应该怎么做
+### vc1和vc2的转场问题解决了，但是现在又多了一种跟复杂的情况，v1中有个searchBar，v3是v1的搜索结果ResultstableViewController，v3时没有导航器的，现在的需求是，在v3中点击cell同样转场到v2中，应该怎么做
 ```swift
     override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
         print(indexPath.row)
@@ -72,7 +72,7 @@
     }
 ```
 终于转场成功了，而且导航栏和数据都跳转成功哦<br>
-但是，又是但是，v3里虽然又导航起，但是没有返回按钮啊，好吧，机智的我又想出了下面这个办法<br>
+但是，又是但是，v2里虽然又导航起，但是没有返回按钮啊，好吧，机智的我又想出了下面这个办法<br>
 ```swift
     override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
         if segue.identifier == "ShowEmployeeInfoSegue"{
@@ -85,7 +85,7 @@
         }
     }
 ```
-然后在v3控制器中，也就是EmployeeInfoViewController中加个返回方法
+然后在v2控制器中，也就是EmployeeInfoViewController中加个返回方法
 ```swift
     func back(){
         self.dismissViewControllerAnimated(true, completion: nil)
@@ -93,4 +93,4 @@
 ```
 Genuis!<br>
 其实虽然功能是完成了，但是其实是七拼八凑糊泥墙糊上去的，还存在一些问题，等我有很好的方法了会补充，如果你有好的办法赶紧告诉我吧。😄<br>
-昨晚又想了一个办法。本来的结构是这样的，v1是一个有初始数据的tableVC，v3是v1的搜索结果tableVC，也就是在v1上加了个UISearchController后v3用于刷新数据。v2用户点击cell后展现cell的详细信息。所以现在的操作是这样：把v1的搜索结果也放在v1中，也就是去掉v3不要了，所以只要考虑一种转场方式。实际操作中确实好点流利点。
+昨晚又想了一个办法。本来的结构是这样的，v1是一个有初始数据的tableVC，v3是v1的搜索结果tableVC，也就是在v1上加了个UISearchController后v3用于刷新数据。v2是用户点击cell后展现cell的详细信息。所以现在的操作是这样：把v1的搜索结果也放在v1中，也就是去掉v3不要了，所以只要考虑一种转场方式。实际操作中确实好点流利点。
