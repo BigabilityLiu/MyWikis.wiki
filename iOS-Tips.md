@@ -124,8 +124,8 @@ func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSInde
 sender可以存入要交互的控件信息`sender: self.tableView.indexPathForSelectedRow`
 ###tableView和cell中的label自适应
 原理就是先让label(signatures)根据自身高度自适应的到一个最佳的size，然后cell的高度根据这个size设定cell的高度<br>
-⚠️无论是通过storyboard还是代码创建的label设定约束时候都不能定死（废话）
-1.  算出label的最佳size
+⚠️无论是通过storyboard还是代码创建的label设定约束时候都不能定死（废话）<br>
+算出label的最佳size
 ```swift
 func initSignaturesLabelSize(){
      signatures.numberOfLines = 0
@@ -133,7 +133,7 @@ func initSignaturesLabelSize(){
      signatures.frame = CGRectMake(signatures.frame.origin.x, signatures.frame.origin.y, signatures.frame.size.width, signaturesLabelSize.height)
     }
 ```
-2.  设定cell高度
+设定cell高度
 ```swift
 override func tableView(tableView: UITableView, heightForRowAtIndexPath indexPath: NSIndexPath) -> CGFloat {
     if indexPath.section == 0{
