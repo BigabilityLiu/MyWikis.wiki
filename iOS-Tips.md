@@ -137,10 +137,10 @@ func initSignaturesLabelSize(){
 ```swift
 override func tableView(tableView: UITableView, heightForRowAtIndexPath indexPath: NSIndexPath) -> CGFloat {
     if indexPath.section == 0{
-          return signatures.frame.height*1.8 < 45 ?  45 : signatures.frame.height*1.8 
+          return signatures.frame.height*2 < 45 ?  45 : signatures.frame.height*2
     }else {
           return 45
     }
 }
 ```
-默认返回45，label行超过45时返回 signatures.frame.height*1.8 ，为什么返回这个值我也不知道，只是我测试了很多次得到了这个最佳值如果使用像 signatures.frame.height + 40 的话会不准确，因外还有另外一个未知值随label的高度在变化
+默认返回45，label行超过45时返回 signatures.frame.height*2 ，为什么返回这个值我也不知道，只是我测试了很多次得到了这个最佳值如果使用像 signatures.frame.height + 40 的话会不准确，因外还有另外一个未知值随label的高度在变化
