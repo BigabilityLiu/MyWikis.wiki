@@ -88,8 +88,8 @@ let predicate = NSPredicate(format: name IN {'Tacmk','Jack Tomphon'})
 ```swift
 let predicate = NSPredicate(format: age BETWEEN { %@ , %@ }, NSNumber(int: 24),NSNumber(int: 25))
 ```
-###导航栏标题
-不是以下几种
+###导航栏Navigation
+设置标题不是以下几种
 ```swift
 self.navigationController?.navigationItem.title = "查 找"
 self.navigationController?.title = "查 找"
@@ -99,6 +99,14 @@ self.navigationController?.navigabar....
 ```swift
 self.title = "查 找"
 self.navigationItem.title = "查 找"
+```
+设置导航栏背景颜色
+```swift
+self.navigationController?.navigationBar.barTintColor = navigationColor
+```
+设置导航栏item颜色
+```swift
+self.navigationController?.navigationBar.titleTextAttributes = NSDictionary(object: UIColor.whiteColor(),forKey: NSForegroundColorAttributeName) as? [String : AnyObject]
 ```
 ###转场传值
 ```swift
