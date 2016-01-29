@@ -23,3 +23,20 @@ button?.setTitleColor(navigationBarOppositeColor, forState: UIControlState.Norma
 //设置完毕之后隐藏取消按钮，等到使用时候再显示
 searchBar.setShowsCancelButton(false, animated: true)
 ```
+
+###Swift String 的处理
+```swift
+var str = "Hello, playground"
+//查
+let startC = str[str.startIndex.successor()]//e
+let endC = str[str.endIndex.predecessor()]//d
+let o = str[str.startIndex.advancedBy(4)]//o
+//增
+str.insert("!", atIndex: str.endIndex)//"Hello, playground!"
+str.insertContentsOf("I'm Liu".characters, at: str.endIndex)//"Hello, playground!I'm Liu"
+//减
+str.removeAtIndex(str.endIndex.predecessor())
+print(str)
+let range = str.endIndex.advancedBy(-6)..<str.endIndex
+str.removeRange(range)//"Hello, playground!"
+```
