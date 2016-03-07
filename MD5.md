@@ -1,5 +1,5 @@
 获取String Int NSData 的MD5方法
-`swift
+```swift
 extension String  {
     var md5: String! {
         let str = self.cStringUsingEncoding(NSUTF8StringEncoding)
@@ -47,9 +47,9 @@ extension NSData {
         return NSData(data: result)
     }
 }
-`
+```
 获取String MD5值和SHA1的简单方法
-`swift
+```swift
 extension String {
     func MD5() -> String {
         return (self as NSString).dataUsingEncoding(NSUTF8StringEncoding)!.MD5().hexedString()
@@ -59,10 +59,10 @@ extension String {
         return (self as NSString).dataUsingEncoding(NSUTF8StringEncoding)!.SHA1().hexedString()
     }
 }
-`
+```
 获取大文件的两种方法
 方法一
-`swift
+```swift
 + (NSString*)fileMD5:(NSString*)path
 {
     NSFileHandle *handle = [NSFileHandle fileHandleForReadingAtPath:path];
@@ -93,9 +93,9 @@ extension String {
     return s;
 }
 
-`
+```
 方法二
-`swift
+```swift
 +(NSString*)getFileMD5WithPath:(NSString*)path
 {
     return (__bridge  NSString *)FileMD5HashCreateWithPath((__bridge CFStringRef)path,FileHashDefaultChunkSizeForReadingData);
@@ -180,4 +180,4 @@ done:
     }
     return result;
 }
-`
+```
