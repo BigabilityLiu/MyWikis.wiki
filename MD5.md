@@ -1,4 +1,4 @@
-获取String Int NSData 的MD5方法
+##获取String Int NSData 的MD5方法
 ```swift
 extension String  {
     var md5: String! {
@@ -48,7 +48,7 @@ extension NSData {
     }
 }
 ```
-获取String MD5值和SHA1的简单方法
+##获取String MD5值和SHA1的简单方法
 ```swift
 extension String {
     func MD5() -> String {
@@ -60,8 +60,14 @@ extension String {
     }
 }
 ```
-获取大文件的两种方法
-方法一
+##获取大文件的两种方法
+先添加头文件和预处理
+```swift
+#import <CommonCrypto/CommonCrypto.h>
+
+#define FileHashDefaultChunkSizeForReadingData 1024*8 
+```
+###方法一
 ```swift
 + (NSString*)fileMD5:(NSString*)path
 {
