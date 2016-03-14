@@ -8,3 +8,4 @@
 ###更新Podfile
 在Pod file头部加上一行`link_with 'TayoOffice','TayoOfficeTests'`
 然后执行更新`pod update --no-repo-update`
+如果再出现相关错误，首先把target TayoOfficeTests 的相关配置与TayoOffice配置相同即可
