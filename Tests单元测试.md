@@ -7,4 +7,4 @@
 有的时候会提示错误无法导入头文件，在Target配置，把TayoOfficeTests的large中bridging head中添加与TayoOffice中相同的头文件路径即可
 ###更新Podfile
 在Pod file头部加上一行`link_with 'TayoOffice','TayoOfficeTests'`
-然后执行更新'pod update --no-repo-update'
+然后执行更新`pod update --no-repo-update`
