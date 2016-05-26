@@ -5,3 +5,14 @@
                         cell.headPortrait.image = LibraryAPI.sharedInstance.getAvatar(employee.code!)
                     })
 ```
+###UITableView
+设置cell的右边属性
+```swift
+cell.accessoryType = self.episodeListItems[indexPath.row].finished ? .Checkmark : .None
+```
+点击cell之后自动反选
+```swift
+override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
+        tableView.deselectRowAtIndexPath(indexPath, animated: true)
+    }
+```
