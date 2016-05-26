@@ -1,31 +1,16 @@
 ###多线程
-```swift
-                    let qos = Int(QOS_CLASS_USER_INITIATED.rawValue)
-                    dispatch_async(dispatch_get_global_queue(qos, 0), { () -> Void in
-                        cell.headPortrait.image = LibraryAPI.sharedInstance.getAvatar(employee.code!)
-                    })
-```
 方法一
-```swift 
-let serialQueue1 = 
-    dispatch_queue_create("com.boxueio.images", 
-    DISPATCH_QUEUE_SERIAL)
-dispatch_async(serialQueue1, {
-    let img1 = 
-    	Downloader.downloadImageWithURL(self.imageUrls[0])
-
-    dispatch_async(dispatch_get_main_queue(), {
-        self.image1.image = img1
-        self.image1.clipsToBounds = true
+```swift
+    let qos = Int(QOS_CLASS_USER_INITIATED.rawValue)
+    dispatch_async(dispatch_get_global_queue(qos, 0), { () -> Void in
+    cell.headPortrait.image = LibraryAPI.sharedInstance.getAvatar(employee.code!)
     })
-    // Omit for simplicity...
-})
 ```
 方法二
 ```swift
         var currQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0)
-        //currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_CONCURRENT)
-        
+        //currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_CONCURRENT)//并行
+        //let serialQueue1 = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_SERIAL)//串行
         dispatch_async(currQueue, {
             let img1 = Downloader.downloadImageWithURL(self.imageUrls[0])
             dispatch_async(dispatch_get_main_queue(), {
