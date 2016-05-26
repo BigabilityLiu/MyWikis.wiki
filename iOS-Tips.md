@@ -5,6 +5,18 @@
                         cell.headPortrait.image = LibraryAPI.sharedInstance.getAvatar(employee.code!)
                     })
 ```
+```swift
+        var currQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0)
+        //currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_CONCURRENT)
+        
+        dispatch_async(currQueue, {
+            let img1 = Downloader.downloadImageWithURL(self.imageUrls[0])
+            dispatch_async(dispatch_get_main_queue(), {
+                self.image1.image = img1
+                self.image1.clipsToBounds = true
+            })
+        })
+```
 ###UITableView
 
 ```swift
