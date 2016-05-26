@@ -6,9 +6,20 @@
                     })
 ```
 ###UITableView
-设置cell的右边属性
+
 ```swift
-cell.accessoryType = self.episodeListItems[indexPath.row].finished ? .Checkmark : .None
+override func tableView(tableView: UITableView,
+                            cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCellWithIdentifier(
+            "EpisodeItem", forIndexPath: indexPath)
+        //重点: 为实现不同展现方式，比如要实现一行放两个label或放一个长label可以再cell的同一位置设置重叠的两个label，然后通过tag获取不同的Label赋值，
+        let label = cell.viewWithTag(1024) as! UILabel
+        
+        label.text = title
+        //设置cell的右边属性
+        cell.accessoryType = self.episodeListItems[indexPath.row].finished ? .Checkmark : .None
+        return cell
+    }
 ```
 点击cell之后自动反选
 ```swift
