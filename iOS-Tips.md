@@ -102,3 +102,12 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
         tableView.deselectRowAtIndexPath(indexPath, animated: true)
     }
 ```
+###动画
+####转场动画
+```swift
+        let ca = CATransition()
+        ca.type = "cube"//"push"...
+        ca.subtype = kCATransitionFromLeft//"FromRight"...
+        ca.duration = 0.5
+        imageView.layer.addAnimation(ca, forKey: nil)
+```
