@@ -50,7 +50,8 @@ class TestView: UIView {
             //画图片
             CGContextSetShadow(context, CGSizeMake(3, 3),10)
             let img:UIImage = UIImage(named: "1")!
-            img.drawAtPoint(CGPointMake(50, 250))
+//            img.drawAtPoint(CGPointMake(50, 250))
+            img.drawInRect(CGRectMake(150, 150, 150, 300))
             // CGContextDrawImage(context, CGRectMake(100, 250, 100, 100),img.CGImage)
             CGContextSetShadow(context, CGSizeMake(0, 0), 0)
             
