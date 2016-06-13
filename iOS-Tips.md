@@ -111,3 +111,44 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
         ca.duration = 0.5
         imageView.layer.addAnimation(ca, forKey: nil)
 ```
+```swift
+ func addNotesViewToCell(cell: ChecklistItemTableViewCell){
+        print("addNotesViewToCell")
+        notesView.heightAnchor.constraintEqualToConstant(notesViewHeight).active = true
+        notesView.clipsToBounds = true
+        
+        cell.stackView.addArrangedSubview(notesView)
+    }
+    func removeNotesView() {
+        if let stackView = notesView.superview as? UIStackView {
+            stackView.removeArrangedSubview(notesView)
+            notesView.removeFromSuperview()
+        }
+    }
+}
+    override func tableView(tableView: UITableView,
+                            didSelectRowAtIndexPath indexPath: NSIndexPath) {
+        // 1
+        guard let cell = tableView.cellForRowAtIndexPath(indexPath) as?
+            ChecklistItemTableViewCell else {
+                return
+        }
+        
+        // 2
+        tableView.beginUpdates()
+        // 3
+        if cell.stackView.arrangedSubviews.contains(notesView) {
+            removeNotesView()
+        } else {
+            addNotesViewToCell(cell)
+            
+            // 4
+            notesTextView.text = checklist.items[indexPath.row].notes
+        }
+        
+        // 5
+        tableView.endUpdates()
+    }
+
+}
+```
