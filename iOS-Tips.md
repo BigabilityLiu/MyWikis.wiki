@@ -152,3 +152,9 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
 
 }
 ```
+```swift
+//不显示statueBar
+override func prefersStatusBarHidden() -> Bool {
+        return true
+    }
+```
