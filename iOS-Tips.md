@@ -96,12 +96,14 @@ override func tableView(tableView: UITableView,
         return cell
     }
 ```
+
 点击cell之后自动反选
 ```swift
 override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
         tableView.deselectRowAtIndexPath(indexPath, animated: true)
     }
 ```
+
 点击其中一个cell，展开cell显示更多内容
 ```swift
  func addNotesViewToCell(cell: ChecklistItemTableViewCell){
@@ -143,6 +145,7 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
     }
 
 }
+```
 ###动画
 ####转场动画
 ```swift
@@ -151,7 +154,6 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
         ca.subtype = kCATransitionFromLeft//"FromRight"...
         ca.duration = 0.5
         imageView.layer.addAnimation(ca, forKey: nil)
-```
 ```
 ####不显示statueBar
 ```swift
