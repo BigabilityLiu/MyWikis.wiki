@@ -102,15 +102,7 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
         tableView.deselectRowAtIndexPath(indexPath, animated: true)
     }
 ```
-###动画
-####转场动画
-```swift
-        let ca = CATransition()
-        ca.type = "cube"//"push"...
-        ca.subtype = kCATransitionFromLeft//"FromRight"...
-        ca.duration = 0.5
-        imageView.layer.addAnimation(ca, forKey: nil)
-```
+点击其中一个cell，展开cell显示更多内容
 ```swift
  func addNotesViewToCell(cell: ChecklistItemTableViewCell){
         print("addNotesViewToCell")
@@ -151,10 +143,29 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
     }
 
 }
-```
+###动画
+####转场动画
 ```swift
-//不显示statueBar
+        let ca = CATransition()
+        ca.type = "cube"//"push"...
+        ca.subtype = kCATransitionFromLeft//"FromRight"...
+        ca.duration = 0.5
+        imageView.layer.addAnimation(ca, forKey: nil)
+```
+```
+####不显示statueBar
+```swift
 override func prefersStatusBarHidden() -> Bool {
         return true
     }
+```
+####转场，跳转到之前的页面（在有navigationController的视图栈中）
+```swift 
+let vc = self.navigationController!.viewControllers[0]
+                        self.navigationController?.popToViewController(vc, animated: true)
+//                        for vc in self.navigationController!.viewControllers{
+//                            if vc.isKindOfClass(XXXVC){
+//                                self.navigationController?.popToViewController(vc, animated: true)
+//                            }
+//                        }
 ```
