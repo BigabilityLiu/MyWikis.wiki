@@ -157,7 +157,7 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
 ```
 ####不显示statueBar
 ```swift
-override func prefersStatusBarHidden() -> Bool {
+    override func prefersStatusBarHidden() -> Bool {
         return true
     }
 ```
@@ -170,4 +170,39 @@ let vc = self.navigationController!.viewControllers[0]
 //                                self.navigationController?.popToViewController(vc, animated: true)
 //                            }
 //                        }
+```
+###键盘弹出时监控是否挡住文本框并编辑
+```
+var editingTextField: UITextField!
+
+//注册通知，监控键盘弹出消失事件
+        NSNotificationCenter.defaultCenter().addObserver(self, selector: #selector(AddSerChangeMoney.keyboardWillShow(_:)), name: UIKeyboardWillShowNotification, object: nil)
+        NSNotificationCenter.defaultCenter().addObserver(self, selector: #selector(AddSerChangeMoney.keyboardWillHide(_:)), name: UIKeyboardWillHideNotification, object: nil)
+
+func textFieldShouldBeginEditing(textField: UITextField) -> Bool {
+        editingTextField = textField
+        return true
+    }
+
+func keyboardWillShow(notification: NSNotification){
+        guard editingTextField != nil else { return }
+        let info: NSDictionary = notification.userInfo!
+        let keyboardSize = info.objectForKey(UIKeyboardFrameEndUserInfoKey)?.CGRectValue().size
+        let frame = editingTextField.frame
+        let y = frame.origin.y + frame.size.height - (self.view.frame.size.height - keyboardSize!.height)
+        let animationDuration: NSTimeInterval = 0.3
+        UIView.beginAnimations("ResizeView", context: nil)
+        UIView.setAnimationDuration(animationDuration)
+        if y > 0 {
+            self.view.frame = CGRectMake(0, -y, self.view.frame.size.width, self.view.frame.size.height)
+        }
+        UIView.commitAnimations()
+    }
+    func keyboardWillHide(notification: NSNotification){
+        let animationDuration: NSTimeInterval = 0.3
+        UIView.beginAnimations("ResizeView", context: nil)
+        UIView.setAnimationDuration(animationDuration)
+        self.view.frame = CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)
+        UIView.commitAnimations()
+    }
 ```
