@@ -206,3 +206,11 @@ func keyboardWillShow(notification: NSNotification){
         UIView.commitAnimations()
     }
 ```
+###navigationbar常见操作
+```swift
+self.navigationController?.navigationBar.barTintColor = UIColor.fwNavigationBarColor()
+        self.navigationController?.navigationBar.tintColor = UIColor.whiteColor()
+        self.navigationController?.navigationBar.titleTextAttributes = NSDictionary(object: UIColor.whiteColor(),forKey:NSForegroundColorAttributeName) as? [String : AnyObject]
+//去除转场后下一级的白雾效果
+        self.navigationController?.navigationBar.translucent = false
+```
