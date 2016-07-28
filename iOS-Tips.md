@@ -214,3 +214,22 @@ self.navigationController?.navigationBar.barTintColor = UIColor.fwNavigationBarC
 //去除转场后下一级的白雾效果
         self.navigationController?.navigationBar.translucent = false
 ```
+###tableView头图片下拉放大效果
+```swift
+var imageView = UIImageView()
+```
+```swift
+        imageView.frame = CGRectMake(0, 0, self.view.frame.width, 180)
+        imageView.image = UIImage(named: "img")
+        self.view.addSubview(imageView)//UITableViewContronller
+        tableView.tableHeaderView = UIView(frame: CGRectMake(0, 0, self.view.frame.width, 180))
+```
+```swift
+override func scrollViewDidScroll(scrollView: UIScrollView) {
+        let offY = scrollView.contentOffset.y
+        print(offY)
+        if offY < 0{
+            imageView.frame = CGRectMake(offY/2, offY, self.view.frame.width - offY, 180 - offY)
+        }
+    }
+```
