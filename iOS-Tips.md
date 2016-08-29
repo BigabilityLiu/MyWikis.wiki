@@ -233,3 +233,9 @@ override func scrollViewDidScroll(scrollView: UIScrollView) {
         }
     }
 ```
+###对约束进行操作
+```swift
+@IBOutlet var imageViewTopConstraint: NSLayoutConstraint!
+imageViewLeadingConstraint.constant = 100
+view.layoutIfNeeded()
+```
