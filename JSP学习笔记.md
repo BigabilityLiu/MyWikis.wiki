@@ -1,6 +1,6 @@
 <h3>常用标签</h3>
 <% %>用于在<body>标签中加入java代码。例如
-***java
+***SWIFT
 <body>
 <%
     for (int i = 0 ;i < 5 ; i++){
