@@ -9,6 +9,13 @@
 %>
 </body>
 ```
-<%! %>用于在<head>和<body>之间声明java变量使用。
+<%! %>用于在'<head>'和'<body>'之间声明java变量使用。例如：
+```java
+<%!
+    public int count;
+    public String info(){
+        return "Hello";
+    }
+%>
+```
 <%=表达式%>表示输出表达式
-
