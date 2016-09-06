@@ -21,8 +21,10 @@
 <%=表达式%>表示输出表达式,例如
 ```java
 <%=count++%>
-<!-- 等同于 -->
-<%
-    out.println(count++);
-%>
+<!-- OR -->
+      <form action="login" onsubmit="return validate_form(this)" method="post">
+        Email: <input type="text" id="email" size="30" value=<%=request.getParameter("email")%>>
+        Password: <input type="text" id="password" size="30" value=<%=request.getParameter("password")%>>
+        <input type="submit" value="Submit">
+      </form>
 ```
