@@ -28,3 +28,11 @@
         <input type="submit" value="Submit">
       </form>
 ```
+<h4>
+常用把汉字编码转型和转换回来的操作
+```java
+java.net.URLEncoder.encode(name,"gbk")
+```
+```java
+java.net.URLDecoder.decode(c.getValue(),"gbk")
+```
