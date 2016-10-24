@@ -239,3 +239,15 @@ override func scrollViewDidScroll(scrollView: UIScrollView) {
 imageViewLeadingConstraint.constant = 100
 view.layoutIfNeeded()
 ```
+###滑动tableView时隐藏navigationController
+```swift
+        self.navigationController?.hidesBarsOnSwipe = true
+```
+当你的tableView需要有排序功能时，拖动tableViewCell移动的Pan手势和滑动隐藏的手势会重合，所以需要做
+```swift
+        if tableView.isEditing {
+            self.navigationController?.barHideOnSwipeGestureRecognizer.cancelsTouchesInView = false
+        }else{
+            self.navigationController?.barHideOnSwipeGestureRecognizer.cancelsTouchesInView = true
+        }
+```
