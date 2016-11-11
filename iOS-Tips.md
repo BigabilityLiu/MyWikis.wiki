@@ -1,10 +1,24 @@
 ###多线程
 ####Grand Center Dispatch(GCD)
 ```swift
-    let currQueue = DispatchQueue.global(qos: DispatchQoS.QoSClass.default)//默认并行
-        //currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_CONCURRENT)//自定义并行
-        //let currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_SERIAL)//自定义串行
+//        let currQueue = DispatchQueue.global()//默认并行，.default
+//        let currQueue = DispatchQueue.global(qos: DispatchQoS.QoSClass.userInitiated)//并行
+        let currQueue = DispatchQueue(label: "TestSerial")//默认串行
         
+        currQueue.async {
+            let img4 = Downloader.downloadImageWithURL(imageURLs[3])
+            DispatchQueue.main.async {
+                self.imageView4.image = img4
+                self.imageView4.clipsToBounds = true
+            }
+        }
+        currQueue.async {
+            let img3 = Downloader.downloadImageWithURL(imageURLs[2])
+            DispatchQueue.main.async {
+                self.imageView3.image = img3
+                self.imageView3.clipsToBounds = true
+            }
+        }
         currQueue.async {
             let img1 = Downloader.downloadImageWithURL(imageURLs[0])
             DispatchQueue.main.async {
@@ -17,13 +31,6 @@
             DispatchQueue.main.async {
                 self.imageView2.image = img2
                 self.imageView2.clipsToBounds = true
-            }
-        }
-        currQueue.async {
-            let img3 = Downloader.downloadImageWithURL(imageURLs[2])
-            DispatchQueue.main.async {
-                self.imageView3.image = img3
-                self.imageView3.clipsToBounds = true
             }
         }
 ```
