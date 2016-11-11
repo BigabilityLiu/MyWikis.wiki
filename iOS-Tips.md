@@ -1,84 +1,70 @@
 ###多线程
-方法一
+####Grand Center Dispatch(GCD)
 ```swift
-    let qos = Int(QOS_CLASS_USER_INITIATED.rawValue)
-    dispatch_async(dispatch_get_global_queue(qos, 0), { () -> Void in
-    cell.headPortrait.image = LibraryAPI.sharedInstance.getAvatar(employee.code!)
-    })
+    let currQueue = DispatchQueue.global(qos: DispatchQoS.QoSClass.default)//默认并行
+        //currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_CONCURRENT)//自定义并行
+        //let currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_SERIAL)//自定义串行
+        
+        currQueue.async {
+            let img1 = Downloader.downloadImageWithURL(imageURLs[0])
+            DispatchQueue.main.async {
+                self.imageView1.image = img1
+                self.imageView1.clipsToBounds = true
+            }
+        }
+        currQueue.async {
+            let img2 = Downloader.downloadImageWithURL(imageURLs[1])
+            DispatchQueue.main.async {
+                self.imageView2.image = img2
+                self.imageView2.clipsToBounds = true
+            }
+        }
+        currQueue.async {
+            let img3 = Downloader.downloadImageWithURL(imageURLs[2])
+            DispatchQueue.main.async {
+                self.imageView3.image = img3
+                self.imageView3.clipsToBounds = true
+            }
+        }
 ```
-方法二
+####OperationQueue
+默认并行
 ```swift
-        var currQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0)
-        //currQueue = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_CONCURRENT)//并行
-        //let serialQueue1 = dispatch_queue_create("com.boxueio.images", DISPATCH_QUEUE_SERIAL)//串行
-        dispatch_async(currQueue, {
-            let img1 = Downloader.downloadImageWithURL(self.imageUrls[0])
-            dispatch_async(dispatch_get_main_queue(), {
-                self.image1.image = img1
-                self.image1.clipsToBounds = true
-            })
-        })
-```
-方法三
-```swift
-//声明一个队列
- let queue = NSOperationQueue()
-    
-    @IBAction func cancelDownload(sender: AnyObject) {
-//取消对列操作
-        self.queue.cancelAllOperations()
-    }
-    
-    @IBAction func downloadImages(sender: UIButton) {
-//使用闭包添加操作
-        queue.addOperationWithBlock({
-            let img1 = Downloader.downloadImageWithURL(self.imageUrls[0])
-            //到主线程更新UI
-            NSOperationQueue.mainQueue().addOperationWithBlock({
-                self.image1.image = img1
-                self.image1.clipsToBounds = true
-            })
-        })
+    let queue = OperationQueue()
+    var op2 = Operation()
+    var op3 = Operation()
+    var op4 = Operation()
+    queue.addOperation { 
+            let img1 = Downloader.downloadImageWithURL(imageURLs[0])
+            OperationQueue.main.addOperation {
+                self.imageView1.image = img1
+            }
+        }
+        op2 = BlockOperation {
+            let img2 = Downloader.downloadImageWithURL(imageURLs[1])
+            OperationQueue.main.addOperation {
+                self.imageView2.image = img2
+            }
+        }
+        op3 = BlockOperation {
+            let img3 = Downloader.downloadImageWithURL(imageURLs[2])
+            OperationQueue.main.addOperation {
+                self.imageView3.image = img3
+            }
+        }
+        op3.completionBlock = { print("image3 downloaded") }//完成后
+        op4 = BlockOperation {
+            let img4 = Downloader.downloadImageWithURL(imageURLs[3])
+            OperationQueue.main.addOperation {
+                self.imageView4.image = img4
+            }
+        }
+        op3.addDependency(op4)//先执行4后执行3
+        op2.addDependency(op3)//先执行3后执行2
         
-        let op2 = NSBlockOperation(block: {
-            let img2 = Downloader.downloadImageWithURL(self.imageUrls[1])
-            
-            NSOperationQueue.mainQueue().addOperationWithBlock({
-                self.image2.image = img2
-                self.image2.clipsToBounds = true
-            })
-        })
-        //线程结束后动作
-        op2.completionBlock = { print("image2 downloaded") }
-        
-        let op3 = NSBlockOperation(block: {
-            let img3 = Downloader.downloadImageWithURL(self.imageUrls[2])
-            
-            NSOperationQueue.mainQueue().addOperationWithBlock({
-                self.image3.image = img3
-                self.image3.clipsToBounds = true
-            })
-        })
-        op3.completionBlock = { print("image3 downloaded") }
-        
-        let op4 = NSBlockOperation(block: {
-            let img4 = Downloader.downloadImageWithURL(self.imageUrls[3])
-            
-            NSOperationQueue.mainQueue().addOperationWithBlock({
-                self.image4.image = img4
-                self.image4.clipsToBounds = true
-            })
-        })
-        op4.completionBlock = { print("image4 downloaded") }
-        //添加依赖性，先执行完op4才能运行op3
-        op3.addDependency(op4)
-        op2.addDependency(op3)
-        
-        queue.addOperation(op4)
-        queue.addOperation(op3)
         queue.addOperation(op2)
-    }
-}
+        queue.addOperation(op3)
+        queue.addOperation(op4)
 ```
 ###UITableView
 
