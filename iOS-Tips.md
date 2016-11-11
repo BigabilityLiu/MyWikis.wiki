@@ -1,5 +1,6 @@
 ###多线程
 ####Grand Center Dispatch(GCD)
+[简书Swift3.0教程](http://www.jianshu.com/p/f042432e2d7d)
 ```swift
 //        let currQueue = DispatchQueue.global()//默认并行，.default
 //        let currQueue = DispatchQueue.global(qos: DispatchQoS.QoSClass.userInitiated)//并行
