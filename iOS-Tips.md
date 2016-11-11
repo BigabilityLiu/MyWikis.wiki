@@ -1,4 +1,5 @@
 ###多线程
+[两者对比](http://swift.gg/2016/01/08/ios-concurrency-getting-started-with-nsoperation-and-dispatch-queues/)
 ####Grand Center Dispatch(GCD)
 [简书Swift3.0教程](http://www.jianshu.com/p/f042432e2d7d)
 ```swift
@@ -36,6 +37,7 @@
         }
 ```
 ####OperationQueue
+[雷纯锋教程](http://blog.leichunfeng.com/blog/2015/07/29/ios-concurrency-programming-operation-queues/)
 默认并行
 ```swift
     let queue = OperationQueue()
