@@ -8,7 +8,7 @@ var m = 10
 increment(&m)
 m//m的值变为11
 ```
-###KVO
+###KVO的简单使用
 被监控的类，需要加dynamic
 ```swift
 class MyKVO: NSObject {
@@ -18,19 +18,33 @@ class MyKVO: NSObject {
 监控属性的类
 ```swift
     var myKVO: MyKVO!
+    @IBOutlet weak var sliderValueLabel: UILabel!
     override func viewDidLoad() {
         super.viewDidLoad()
         self.myKVO = MyKVO()
-        self.myKVO.addObserver(self, forKeyPath: "num", options: [.new], context: &myKVO)
+        self.myKVO.addObserver(self, forKeyPath: "num", options: [.new], context: &nil)
+
+        sliderValueLabel.addObserver(self, forKeyPath: "text", options: [.old,.new], context: nil)
     }
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey : Any]?, context: UnsafeMutableRawPointer?) {
-        if  change != nil && keyPath == "num" && context == &myKVO{
-            let c = change![NSKeyValueChangeKey.newKey]
-            self.label.text = "当前的num值为\(c)"
+        if let object = object! as? MyKVO{
+            if  object == myKVO && change != nil && keyPath == "num"{
+                let c = change![NSKeyValueChangeKey.newKey]
+                self.label.text = "当前的num值为\(c!)"
+            }
+        }
+        if let object = object! as? UILabel{
+            if  object == sliderValueLabel && change != nil && keyPath == "text"{
+                let old = change![.oldKey]
+                let new = change![.newKey]
+                self.label.text = "\(old!)--->\(new!)"
+            }
         }
     }
     @IBAction func didClickOnStart(_ sender: AnyObject) {
         self.myKVO.num += 1
     }
-    
+    @IBAction func sliderValueChanged(_ sender: UISlider) {
+        self.sliderValueLabel.text = "\(sender.value * 100.0)"
+    }
 ```
