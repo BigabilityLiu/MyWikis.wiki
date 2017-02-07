@@ -39,3 +39,35 @@ enum AnimationDirection: Int {
     }
 
 ```
+###帧动画
+```swift
+func planeDepart(){
+        let originalCenter = planeImage.center
+        //withDuration 总共时长3s,delay 延迟0s发生
+        UIView.animateKeyframes(withDuration: 3, delay: 0, options: [], animations: {
+            //动画从0s开始，持续时间3s*0.25
+            UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0.25, animations: {
+                self.planeImage.center.x += 80
+                self.planeImage.center.y -= 10
+            })
+            //动画从0.1 * 3s开始，持续时间3s*0.4
+            UIView.addKeyframe(withRelativeStartTime: 0.1, relativeDuration: 0.4, animations: { 
+                self.planeImage.transform = CGAffineTransform(rotationAngle: -.pi/8)
+            })
+            //动画从0.25 * 3s开始，持续时间3s*0.25
+            UIView.addKeyframe(withRelativeStartTime: 0.25, relativeDuration: 0.25) {
+                self.planeImage.center.x += 100.0
+                self.planeImage.center.y -= 50.0
+                self.planeImage.alpha = 0.0
+            }
+            UIView.addKeyframe(withRelativeStartTime: 0.51, relativeDuration: 0.01, animations: { 
+                self.planeImage.transform = .identity
+                self.planeImage.center = CGPoint(x: 0, y: originalCenter.y)
+            })
+            UIView.addKeyframe(withRelativeStartTime: 0.55, relativeDuration: 0.45, animations:{ self.planeImage.alpha = 1
+                self.planeImage.center = originalCenter
+            })
+        }) { (_) in
+        }
+    }
+```
