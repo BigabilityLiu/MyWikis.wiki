@@ -170,4 +170,7 @@ view.layoutIfNeeded()
             self.navigationController?.barHideOnSwipeGestureRecognizer.cancelsTouchesInView = true
         }
 ```
-####swi
+####view全部停止编辑
+```swift
+view.endEditing(true)
+```
