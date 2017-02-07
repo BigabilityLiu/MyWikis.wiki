@@ -170,3 +170,4 @@ view.layoutIfNeeded()
             self.navigationController?.barHideOnSwipeGestureRecognizer.cancelsTouchesInView = true
         }
 ```
+####swi
