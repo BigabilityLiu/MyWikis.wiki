@@ -1,4 +1,4 @@
-`
+```
 import UIKit
 
 class TestView: UIView {
@@ -7,4 +7,4 @@ class TestView: UIView {
         self.backgroundColor = UIColor.clearColor()
     }
 }
-`
+```
