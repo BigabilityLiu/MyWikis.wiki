@@ -1,10 +1,8 @@
-```
-import UIKit
+###普通动画
+```swift
+heading.center.x  -= view.bounds.width
 
-class TestView: UIView {
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        self.backgroundColor = UIColor.clearColor()
-    }
+UIView.animate(withDuration: 0.5) {
+    self.heading.center.x += self.view.bounds.width
 }
 ```
