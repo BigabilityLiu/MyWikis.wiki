@@ -48,3 +48,12 @@ class MyKVO: NSObject {
         self.sliderValueLabel.text = "\(sender.value * 100.0)"
     }
 ```
+####方法的默认参数
+```swift
+//如果在给方法的参数添加一个默认值的话
+func changeFlight(to data: FlightData,animated: Bool = false) {}
+//在调用的时候就可以有两种方法
+changeFlight(to: londonToParis)
+changeFlight(to: londonToParis, animated: true)
+//避免了把方法写两遍
+```
