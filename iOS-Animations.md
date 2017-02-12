@@ -173,13 +173,13 @@ func planeDepart(){
 ```
 ###CALayer动画
 ```swift
-let flyRight = CABasicAnimation(keyPath: "position.x")
+        let flyRight = CABasicAnimation(keyPath: "position.x")
         //默认true。动画结束后，是否移除动画导致的最终效果。如果是false的话，这不移除最终效果，则动画结束后是什么样就是什么样
         flyRight.isRemovedOnCompletion = false
         flyRight.fromValue = -view.bounds.size.width/2
         flyRight.toValue = view.bounds.size.width
         flyRight.duration = 0.5
-        //l fillMode属性值（要想fillMode有效，最好设置removedOnCompletion = false）
+        //fillMode属性值（要想fillMode有效，最好设置removedOnCompletion = false）
         
         //kCAFillModeRemoved 这个是默认值，也就是说当动画开始前和动画结束后，动画对layer都没有影响，动画结束后，layer会恢复到之前的状态
         //kCAFillModeForwards 当动画结束后，layer会一直保持着动画最后的状态
