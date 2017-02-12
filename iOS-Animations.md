@@ -174,8 +174,6 @@ func planeDepart(){
 ###CALayer动画
 ```swift
         let flyRight = CABasicAnimation(keyPath: "position.x")
-        //默认true。动画结束后，是否移除动画导致的最终效果。如果是false的话，这不移除最终效果，则动画结束后是什么样就是什么样
-        flyRight.isRemovedOnCompletion = false
         flyRight.fromValue = -view.bounds.size.width/2
         flyRight.toValue = view.bounds.size.width
         flyRight.duration = 0.5
@@ -185,6 +183,8 @@ func planeDepart(){
         //kCAFillModeForwards 当动画结束后，layer会一直保持着动画最后的状态
         //kCAFillModeBackwards 在动画开始前，只需要将动画加入了一个layer，layer便立即进入动画的初始状态并等待动画开始。
         //kCAFillModeBoth 这个其实就是上面两个的合成，动画加入之后在开始之前，layer便处于动画初始状态，动画结束后layer保持动画最后的状态
+        //默认true。动画结束后，是否移除动画导致的最终效果。如果是false的话，这不移除最终效果，则动画结束后是什么样就是什么样
+        flyRight.isRemovedOnCompletion = false
         flyRight.fillMode = kCAFillModeBackwards
         heading.layer.add(flyRight, forKey: nil)
         
