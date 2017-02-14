@@ -225,3 +225,38 @@ extension ViewController: CAAnimationDelegate {
     }
 }
 ```
+###动画组
+```swift
+        let groupAnimation = CAAnimationGroup()
+        groupAnimation.beginTime = CACurrentMediaTime() + 0.5
+        groupAnimation.duration = 0.5
+        groupAnimation.fillMode = kCAFillModeBackwards
+        groupAnimation.timingFunction = CAMediaTimingFunction(name: kCAMediaTimingFunctionEaseOut)
+        
+        let scaleDown = CABasicAnimation(keyPath: "transform.scale")
+        scaleDown.fromValue = 3.5
+        scaleDown.toValue = 1
+        
+        let rotate = CABasicAnimation(keyPath: "transform.rotation")
+        rotate.fromValue = M_PI_4
+        rotate.toValue = 0
+        
+        let fade = CABasicAnimation(keyPath: "opacity")
+        fade.fromValue = 0
+        fade.toValue = 1
+        
+        groupAnimation.animations = [scaleDown,rotate,fade]
+        loginButton.layer.add(groupAnimation, forKey: nil)
+```
+```swift
+        //动画重复次数,设置0.5表示只执行第一次动画效果，不执行返回动画
+        flyLeft.repeatCount = 2.5
+        //动画执行完后原路返回
+        flyLeft.autoreverses = true
+        //动画的速度*2
+        flyLeft.speed = 2
+        //控件info的速度*2
+        info.layer.speed = 2
+        //整个view的所有控件速度*2
+        view.layer.speed = 2
+```
