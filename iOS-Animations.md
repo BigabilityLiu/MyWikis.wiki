@@ -172,6 +172,9 @@ func planeDepart(){
     }
 ```
 ###CALayer动画
+1.一个动画可被多个layer服用<br>
+2.可设置delegate
+3.可设置key
 ```swift
         let flyRight = CABasicAnimation(keyPath: "position.x")
         flyRight.fromValue = -view.bounds.size.width/2
@@ -186,6 +189,11 @@ func planeDepart(){
         //默认true。动画结束后，是否移除动画导致的最终效果。如果是false的话，这不移除最终效果，则动画结束后是什么样就是什么样
         flyRight.isRemovedOnCompletion = false
         flyRight.fillMode = kCAFillModeBackwards
+
+        flyRight.delegate = self
+        flyRight.setValue("form", forKey: "name")
+        flyRight.setValue(heading.layer, forKey: "layer")
+
         heading.layer.add(flyRight, forKey: nil)
         
         flyRight.beginTime = CACurrentMediaTime() + 0.1
@@ -193,4 +201,27 @@ func planeDepart(){
         
         flyRight.beginTime = CACurrentMediaTime() + 0.3
         password.layer.add(flyRight, forKey: nil)
+
+extension ViewController: CAAnimationDelegate {
+    func animationDidStop(_ anim: CAAnimation, finished flag: Bool) {
+        print("animation did finish")
+        
+        guard let name = anim.value(forKey: "name") as? String else {
+            return
+        }
+        
+        if name == "form" {
+            //form field found
+            if let layer = anim.value(forKey: "layer") as? CALayer{
+                anim.setValue(nil, forKey: "layer")
+                
+                let pulse = CABasicAnimation(keyPath: "transform.scale")
+                pulse.fromValue = 1.25
+                pulse.toValue = 1.0
+                pulse.duration = 0.25
+                layer.add(pulse, forKey: nil)
+            }
+        }
+    }
+}
 ```
