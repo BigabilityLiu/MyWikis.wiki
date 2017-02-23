@@ -1,3 +1,8 @@
+###ASCII码与String的转换
+```swift
+String(UnicodeScalar(65)!)//A
+Array("ABC".utf8)//[65,66,67]
+```
 ###函数参数传入指针
 ```swift
 func increment(inout value: Int) {
