@@ -1,5 +1,5 @@
 
-###UITableView
+### UITableView
 
 ```swift
 override func tableView(tableView: UITableView,
@@ -13,13 +13,6 @@ override func tableView(tableView: UITableView,
         //设置cell的右边属性
         cell.accessoryType = self.episodeListItems[indexPath.row].finished ? .Checkmark : .None
         return cell
-    }
-```
-
-点击cell之后自动反选
-```swift
-override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
-        tableView.deselectRowAtIndexPath(indexPath, animated: true)
     }
 ```
 
@@ -65,8 +58,8 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
 
 }
 ```
-###动画
-####转场动画
+### 动画
+#### 转场动画
 ```swift
         let ca = CATransition()
         ca.type = "cube"//"push"...
@@ -74,13 +67,13 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
         ca.duration = 0.5
         imageView.layer.addAnimation(ca, forKey: nil)
 ```
-####不显示statueBar
+#### 不显示statueBar
 ```swift
     override func prefersStatusBarHidden() -> Bool {
         return true
     }
 ```
-####转场，跳转到之前的页面（在有navigationController的视图栈中）
+#### 转场，跳转到之前的页面（在有navigationController的视图栈中）
 ```swift 
 let vc = self.navigationController!.viewControllers[0]
                         self.navigationController?.popToViewController(vc, animated: true)
@@ -90,7 +83,7 @@ let vc = self.navigationController!.viewControllers[0]
 //                            }
 //                        }
 ```
-###键盘弹出时监控是否挡住文本框并编辑
+### 键盘弹出时监控是否挡住文本框并编辑
 ```
 var editingTextField: UITextField!
 
@@ -125,7 +118,7 @@ func keyboardWillShow(notification: NSNotification){
         UIView.commitAnimations()
     }
 ```
-###navigationbar常见操作
+### navigationbar常见操作
 ```swift
 self.navigationController?.navigationBar.barTintColor = UIColor.fwNavigationBarColor()
         self.navigationController?.navigationBar.tintColor = UIColor.whiteColor()
@@ -152,7 +145,7 @@ override func scrollViewDidScroll(scrollView: UIScrollView) {
         }
     }
 ```
-###对约束进行操作
+### 对约束进行操作
 ```swift
 @IBOutlet var imageViewTopConstraint: NSLayoutConstraint!
 imageViewLeadingConstraint.constant = 100
@@ -170,7 +163,7 @@ view.layoutIfNeeded()
             self.navigationController?.barHideOnSwipeGestureRecognizer.cancelsTouchesInView = true
         }
 ```
-####view全部停止编辑
+#### view全部停止编辑
 ```swift
 view.endEditing(true)
 ```
