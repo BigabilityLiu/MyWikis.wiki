@@ -3,3 +3,7 @@
 [教程](http://docs.scala-lang.org/tutorials/)
 <br>
 [数据库存储模式](http://reactore.com/repository-patterngeneric-dao-implementation-in-scala-using-slick-3/)
+<br>
+[playframework](https://playframework.com/documentation/2.6.x/ScalaHome)
+<br>
+[Slick](http://slick.lightbend.com/doc/3.2.1/introduction.html)
