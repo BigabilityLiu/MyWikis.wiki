@@ -20,7 +20,7 @@ val app = new GuiceApplicationBuilder()
 val userDS = app.injector.instanceOf[UserDS]
 `
 ## 方法二 在测试用例文件类配置数据库
-`
+***
 val app = new GuiceApplicationBuilder()
       .configure(Map(
         "slick.dbs.default.driver" -> "slick.driver.MySQLDriver$",
@@ -31,4 +31,4 @@ val app = new GuiceApplicationBuilder()
     .in(Mode.Test)
     .build()
   val userDS = app.injector.instanceOf[UserDS]
-`
+***
