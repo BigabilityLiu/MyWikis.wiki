@@ -43,7 +43,7 @@ def sendMail = Action{
   }
 ```
 ## 使用163邮箱发送
-更换一下设置即可
+更换以下设置即可
 ```scala
 val host = "smtp.163.com"
 val user = "lxd1130471993@163.com"
