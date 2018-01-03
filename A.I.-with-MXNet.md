@@ -18,7 +18,19 @@ pip3 install mxnet==1.0.0
 [Set up a Jupyter Notebook]()
 ### 安装
 ```
-sudo apt install jupyter-notebook jupyter-core
+//sudo apt install jupyter-notebook jupyter-core
+//Python 2 installed:
+python -m pip install --upgrade pip
+python -m pip install jupyter
+//Python 3 installed (recommended):
+python3 -m pip install --upgrade pip
+python3 -m pip install jupyter
+```
+### 卸载
+```
+//pip
+pip install pip-autoremove
+pip-autoremove jupyter -y
 ```
 #### 注意
 在Step2: Configure Jupyter Notebook on Your EC2 Instance -> Configure the Jupyter server -> 1. Create an SSL certificate.时，会在ssl文件目录下生成一对.key和.cem文件。这个文件的位置需要在 4.Update the configuration file to store your password and SSL certificate information. 中也配置好
