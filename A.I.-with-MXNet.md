@@ -14,3 +14,8 @@ pip3 install mxnet==1.0.0
 [Scala如何整合Maven](https://docs.scala-lang.org/tutorials/scala-with-maven.html)
 # Apache MXNet on AWS
 [Apache MXNet on AWS](https://docs.aws.amazon.com/mxnet/latest/dg/whatis.html)
+### 坑s
+安装jupyter notebook
+```
+sudo apt install jupyter-notebook jupyter-core
+```
