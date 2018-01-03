@@ -15,7 +15,8 @@ pip3 install mxnet==1.0.0
 # Apache MXNet on AWS
 [Apache MXNet on AWS](https://docs.aws.amazon.com/mxnet/latest/dg/whatis.html)
 ### 坑s
-安装jupyter notebook
+* 安装jupyter notebook
 ```
 sudo apt install jupyter-notebook jupyter-core
 ```
+* 在Step2: Configure Jupyter Notebook on Your EC2 Instance -> Configure the Jupyter server -> 1. Create an SSL certificate.时，会在ssl文件目录下生成一对.key和.cem文件。这个文件的位置需要在 4.Update the configuration file to store your password and SSL certificate information. 中也配置好
