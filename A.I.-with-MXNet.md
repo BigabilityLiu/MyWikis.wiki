@@ -20,11 +20,21 @@ pip3 install mxnet==1.0.0
 ```
 sudo apt install jupyter-notebook jupyter-core
 ```
-* 在Step2: Configure Jupyter Notebook on Your EC2 Instance -> Configure the Jupyter server -> 1. Create an SSL certificate.时，会在ssl文件目录下生成一对.key和.cem文件。这个文件的位置需要在 4.Update the configuration file to store your password and SSL certificate information. 中也配置好
+#### 注意
+在Step2: Configure Jupyter Notebook on Your EC2 Instance -> Configure the Jupyter server -> 1. Create an SSL certificate.时，会在ssl文件目录下生成一对.key和.cem文件。这个文件的位置需要在 4.Update the configuration file to store your password and SSL certificate information. 中也配置好
 ### 进入远程服务器方式
 ```
 ssh -L 8157:127.0.0.1:8888 $username@$address
 cd $notebook
 jupyter notebook
 在client使用https://127.0.0.1:8157 打开
+```
+#### 注意
+
+```
+sudo pip install --upgrade ipykernel//Dead kernel内核出问题
+//jyputer运行时内核出问题
+pip install --upgrade setuptools pip
+pip uninstall ipython
+pip install ipython
 ```
