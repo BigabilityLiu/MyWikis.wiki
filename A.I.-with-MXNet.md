@@ -7,5 +7,7 @@
 pip3 install mxnet==1.0.0
 ```
 # Scala使用MXNet库
-[Run MXNet Scala Examples Using the IntelliJ IDE](https://mxnet.incubator.apache.org/tutorials/scala/mxnet_scala_on_intellij.html)
+[Run MXNet Scala Examples Using the IntelliJ IDE]
+(https://mxnet.incubator.apache.org/tutorials/scala/mxnet_scala_on_intellij.html)
+<br>
 [Scala如何整合Maven](https://docs.scala-lang.org/tutorials/scala-with-maven.html)
