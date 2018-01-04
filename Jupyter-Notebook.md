@@ -8,10 +8,7 @@ python -m pip install jupyter
 python3 -m pip install --upgrade pip
 python3 -m pip install jupyter
 //sudo apt install jupyter-notebook jupyter-core
-//可能在macOS最新版时会出现OSError: [Errno 1] Operation not permitted:出现可尝试
-//pip install jupyter --ignore-installed six 
-//或者 
-//pip install jupyter --user -U
+
 ```
 ### Uninstall
 ```
@@ -57,7 +54,17 @@ python3 -m pip install jupyter
 5. 使用`jupyter notebook`打开
 
 ### 在maxOS上遇到的坑Python2下的执行环境
+`pip install jupyter`出现OSError: [Errno 1] Operation not permitted:出现可尝试
+```
+//pip install jupyter --user -U
+//或者 
+//pip install jupyter --ignore-installed six 
+```
 安装各种出错直接执行重新安装一遍
-```brew install python```
+```
+brew install python
+```
 安装完后提示
-```Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks```
+```
+Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks
+```
