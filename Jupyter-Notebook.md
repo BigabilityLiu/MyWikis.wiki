@@ -55,3 +55,7 @@ python3 -m pip install jupyter
 4. 将jupyter目录添加到执行目录，[参考](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix)。`cd ~`回到用户主目录。`nano .profile`将`export PATH=$PATH:/home/techcul/.local/bin`添加到最后然后退出，为使生效执行`source .profile`,执行`echo $PATH`发现目录已经添加成功。
 <br>
 5. 使用`jupyter notebook`打开
+
+### 在maxOS上遇到的坑
+安装各种出错直接执行重新安装一遍```brew install python```
+安装完后提示```Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks```
