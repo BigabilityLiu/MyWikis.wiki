@@ -56,6 +56,8 @@ python3 -m pip install jupyter
 <br>
 5. 使用`jupyter notebook`打开
 
-### 在maxOS上遇到的坑
-安装各种出错直接执行重新安装一遍```brew install python```
-安装完后提示```Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks```
+### 在maxOS上遇到的坑Python2下的执行环境
+安装各种出错直接执行重新安装一遍
+```brew install python```
+安装完后提示
+```Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks```
