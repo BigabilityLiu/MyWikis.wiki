@@ -1,3 +1,4 @@
+[Set up a Jupyter Notebook](https://docs.aws.amazon.com/mxnet/latest/dg/setup-jupyter.html)
 ### Install
 ```
 //sudo apt install jupyter-notebook jupyter-core
