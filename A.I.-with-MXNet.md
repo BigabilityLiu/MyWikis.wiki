@@ -15,7 +15,7 @@ pip3 install mxnet==1.0.0
 # Apache MXNet on AWS
 [Apache MXNet on AWS](https://docs.aws.amazon.com/mxnet/latest/dg/whatis.html)
 ## 安装jupyter notebook
-[Set up a Jupyter Notebook]()
+[Set up a Jupyter Notebook](https://docs.aws.amazon.com/mxnet/latest/dg/setup-jupyter.html)
 ### 安装
 ```
 //sudo apt install jupyter-notebook jupyter-core
