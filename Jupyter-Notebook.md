@@ -5,6 +5,7 @@
 //Python 2 installed:
 python -m pip install --upgrade pip
 python -m pip install jupyter
+//可能在macOS最新版时会出现OSError: [Errno 1] Operation not permitted:出现可尝试pip install jupyter --ignore-installed six 或者 pip install jupyter --user -U
 //Python 3 installed (recommended):
 python3 -m pip install --upgrade pip
 python3 -m pip install jupyter
