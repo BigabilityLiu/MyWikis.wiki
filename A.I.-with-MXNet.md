@@ -61,6 +61,9 @@ python3 -m pip install jupyter
 ```
 后发现python2中未安装，但python3中已安装，且提示
 ```Requirement already satisfied: jupyter in ./.local/lib/python3.5/site-packages```
+<br>
 3. 于是`cd ~/.local/bin/`后`ls`发现存在jupyter文件，执行`pwd`输出`/home/techcul/.local/bin`
+<br>
 4. 将jupyter目录添加到执行目录，[参考](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix)。`cd ~`回到用户主目录。`nano .profile`将`export PATH=$PATH:/home/techcul/.local/bin`添加到最后然后退出，为使生效执行`source .profile`,执行`echo $PATH`发现目录已经添加成功。
+<br>
 5. 使用`jupyter notebook`打开
