@@ -68,3 +68,31 @@ brew install python
 ```
 Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks
 ```
+依次执行
+```
+brew update
+brew cleanup
+brew install python
+```
+提示`Warning: python 2.7.14_1 is already installed, it's just not linked.`，于是执行
+```
+brew link python
+```
+提示`Linking /usr/local/Cellar/python/2.7.14_1... Error: Permission denied @ dir_s_mkdir - /usr/local/Frameworks`
+，于是执行
+```
+cd usr/local/     //不是从用户根目录，是从最根的目录
+sudo mkdir Frameworks
+ls -l //查看到用户权限不对
+sudo chown liudabenshi:admin Frameworks//更改用户
+brew link python
+```
+执行`jupyther`OR`whereis jupyther`OR`which jupyther`都没反应，但是执行`pip install jupyter`会提示
+```
+Requirement already satisfied: jupyter in ./Library/Python/2.7/lib/python/site-packages
+```
+时，说明安装好了但是环境不对
+在`/Users/liudabenshi/Library/Python/2.7/bin`中发现存在jupyter，所以执行以下将添加到执行目录
+```
+export PATH=$PATH: /Users/liudabenshi/Library/Python/2.7/bin
+```
