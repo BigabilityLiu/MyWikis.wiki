@@ -50,3 +50,5 @@ pip install --upgrade setuptools pip
 pip uninstall ipython
 pip install ipython
 ```
+#### 如何切换jupyter执行环境在python3
+执行`which jupyter`后发现没有可执行文件
