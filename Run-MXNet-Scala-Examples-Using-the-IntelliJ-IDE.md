@@ -23,3 +23,4 @@ Download failed: https://github.com/xianyi/OpenBLAS/archive/v0.2.20.tar.gz
 ```
 再次执行`brew install openblas`提示link一下就好了
 **所以再次遇到下载失败时候可以手动下载文件后放入相应目录下**
+同样这样做的库还有`ffmpeg`
