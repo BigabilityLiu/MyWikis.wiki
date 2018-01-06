@@ -35,6 +35,12 @@ pip install --upgrade setuptools pip
 pip uninstall ipython
 pip install ipython
 ```
+在ubuntu运行`jupyter notebook`启动时报错
+```
+...
+socket.error: [Errno 99] Cannot assign requested address
+```
+使用`jupyter notebook --ip=127.0.0.1`启动解决
 #### 如何切换jupyter执行环境在python3
 1. 执行`which jupyter`后发现没有可执行文件
 2. 分别执行
