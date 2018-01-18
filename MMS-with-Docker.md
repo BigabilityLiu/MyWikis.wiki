@@ -1,0 +1,24 @@
+#[MMS with Docker](https://github.com/awslabs/mxnet-model-server/tree/master/docker)
+
+# Install
+[Get Docker CE for Ubuntu](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/)
+
+# Building the Docker Image
+⚠️在build之前，一定需要修改`mms_app.conf.` 里的配置。
+1. 修改model库（下载库到本地或者修改url）
+2. 修改hostname（如果可以让外部服务器访问，则需要修改为公网IP）
+
+# 常用命令
+`sudo docker ps`查看现在运行中的container
+`sudo docker image ls`查看已存在image
+`sudo docker image rm -f [image ID]`删除image
+
+## [Commit替换image版本](https://yeasy.gitbooks.io/docker_practice/content/image/commit.html)
+### run 
+执行docker run 让container跑起来
+### exec
+1. 执行`sudo docker ps`查看需要修改的container ID
+2. 执行`docker exec -it [container ID] bash`
+3. 修改container内容
+4. exit
+5. 执行`docker commit [选项] <容器ID或容器名> [<仓库名>[<imageName>:<标签或标签>]]`,e.g. `docker commit --author "Liu Xudong <xudong.liu@techcul.com>"  --message "修改了默认model和hostname"  [container ID]  mms_image:v1`
