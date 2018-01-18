@@ -21,4 +21,7 @@
 2. 执行`docker exec -it [container ID] bash`
 3. 修改container内容
 4. exit
-5. 执行`docker commit [选项] <容器ID或容器名> [<仓库名>[<imageName>:<标签或标签>]]`,e.g. `docker commit --author "Liu Xudong <xudong.liu@techcul.com>"  --message "修改了默认model和hostname"  [container ID]  mms_image:v1`
+### commit
+执行`docker commit [选项] <容器ID或容器名> [<仓库名>[<imageName>:<标签或标签>]]`
+<br>
+e.g. `docker commit --author "Liu Xudong <xudong.liu@techcul.com>"  --message "修改了默认model和hostname"  [container ID]  mms_image:v1`
