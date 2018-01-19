@@ -15,7 +15,7 @@
 
 ## [Commit替换image版本](https://yeasy.gitbooks.io/docker_practice/content/image/commit.html)
 ### run 
-执行docker run 让container跑起来
+`docker run -it -p 8080:80 mms_image:v1`
 ### exec
 1. 执行`sudo docker ps`查看需要修改的container ID
 2. 执行`docker exec -it [container ID] bash`
