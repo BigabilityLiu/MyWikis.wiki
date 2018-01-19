@@ -4,15 +4,14 @@ screen -ls
 ```
 新建一个screen并指定名称
 ```
-screen -S XXX //e.g. screen -S docker sudo docker run -it -p 8080:80 mms_image:v1
-```
-新建一个screen窗口
-```
-ctrl+a c
+screen -S XXX 
+//e.g. screen -S docker sudo docker run -it -p 8080:80 mms_image:v1
 ```
 常用指令
 ```
+ctrl+a c    新建一个screen窗口
 Ctrl-a ?    显示所有键绑定信息
+Ctrl-a Ctrl-a    与刚刚的窗口切换
 Ctrl-a w    显示所有窗口列表
 Ctrl-a 0..9 切换到窗口0..9
 Ctrl-a p    切换到前一个窗口
