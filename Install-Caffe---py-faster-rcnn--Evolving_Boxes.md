@@ -10,5 +10,5 @@ WITH_PYTHON_LAYER := 1
 ```
 ```
 export CPLUS_INCLUDE_PATH="/usr/bin/python" //网上Ubuntu /usr/include/python2.7
-export PYTHONPATH="/Users/techcul/Desktop/A.I./caffe-mastere/python"
+export PYTHONPATH=/Users/techcul/Desktop/A.I./caffe-mastere/python:PYTHONPATH
 ```
