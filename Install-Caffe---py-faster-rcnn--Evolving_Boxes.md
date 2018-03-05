@@ -1,4 +1,4 @@
-make.confige
+Makefile.config
 ```
 WITH_PYTHON_LAYER := 1
 # USE_CUDNN := 1
