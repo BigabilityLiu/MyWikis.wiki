@@ -9,6 +9,6 @@ BLAS_LIB := $(shell brew --prefix openblas)/lib
 WITH_PYTHON_LAYER := 1
 ```
 ```
-export CPLUS_INCLUDE_PATH="/usr/lib/python2.7" //网上 /usr/include/python2.7
+export CPLUS_INCLUDE_PATH="/usr/bin/python" //网上Ubuntu /usr/include/python2.7
 export PYTHONPATH="/Users/techcul/Desktop/A.I./caffe-mastere/python"
 ```
