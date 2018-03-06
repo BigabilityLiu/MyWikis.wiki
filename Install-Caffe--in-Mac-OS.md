@@ -1,4 +1,6 @@
 参考[install_caffe.sh](https://gist.github.com/doctorpangloss/f8463bddce2a91b949639522ea1dcbe4)  [中文版](https://blog.birkhoff.me/macos-sierra-10-12-2-build-caffe/)
+<br>
+⚠️本次安装没有添加对cuda/cudnn的配置
 ## 安装依赖库
 ```
 brew install -vd snappy leveldb gflags glog szip lmdb
@@ -38,7 +40,7 @@ install_name_tool -change @rpath/libcaffe.so.1.0.0 ~/../../Library/Frameworks/Py
 本次安装采用的python版本是python3.6，在本机中的路径是```/Library/Frameworks/Python.framework/Versions/3.6```
 MacOS 自带的python2.7路径是```/System/Library/Frameworks/Python.framework/Versions/2.7```
 如果通过homebrew安装python，则路径在```/usr/local/Cellar/```的子路径中
-Makefile.config
+## 示例Makefile.config
 ```
 ## Refer to http://caffe.berkeleyvision.org/installation.html
 # Contributions simplifying and improving our build system are welcome!
