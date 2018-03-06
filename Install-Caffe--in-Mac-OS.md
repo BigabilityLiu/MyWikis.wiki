@@ -13,7 +13,7 @@ brew install --build-from-source -vd boost boost-python // 如果使用的是pyt
 brew install protobuf boost
 ```
 ## 编译
-下载[caffe 1.0](https://github.com/BVLC/caffe/releases)到本地目录`/Users/techcul/Desktop/A.I./`，将caffe添加到环境```export PYTHONPATH=/Users/techcul/Desktop/A.I./caffe/python:$PYTHONPATH```
+下载[caffe 1.0](https://github.com/BVLC/caffe/releases)到本地目录```/Users/techcul/Desktop/A.I./```(大家自行更换)，将caffe添加到环境```export PYTHONPATH=/Users/techcul/Desktop/A.I./caffe/python:$PYTHONPATH```
 分别执行
 ```
 cd caffe
@@ -26,7 +26,7 @@ make pycaffe
 make pytest
 make distribute
 ```
-2. 将caffe添加到python3库
+## 将caffe添加到python3库
 ```
 cp -r distribute/python/caffe ~/../../Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages/
 cp distribute/lib/libcaffe.so.1.0.0 ~/../../Library/Frameworks/Python.framework/Versions/3.6/lib/python3.6/site-packages/caffe/libcaffe.so.1.0.0
@@ -34,6 +34,10 @@ install_name_tool -change @rpath/libcaffe.so.1.0.0 ~/../../Library/Frameworks/Py
 ```
 检查是否安装成功
 ```python3 -c 'import caffe'```
+## 路径注意
+本次安装采用的python版本是python3.6，在本机中的路径是```/Library/Frameworks/Python.framework/Versions/3.6```
+MacOS 自带的python2.7路径是```/System/Library/Frameworks/Python.framework/Versions/2.7```
+如果通过homebrew安装python，则路径在```/usr/local/Cellar/```的子路径中
 Makefile.config
 ```
 ## Refer to http://caffe.berkeleyvision.org/installation.html
