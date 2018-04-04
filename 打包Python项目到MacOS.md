@@ -1,9 +1,15 @@
 # py2app
-```py2applet --make-setup xxx.py```
+```
+py2applet --make-setup xxx.py
+```
 打包链接库和代码的包，可直接修改代码后启动生效
-```python setup.py py2app -A```
+```
+python setup.py py2app -A
+```
 打包冻结独立App
-``` python setup.py py2app```
+```
+ python setup.py py2app
+```
 ### setup.py example
 ```
 """
@@ -41,9 +47,13 @@ setup(
 
 ```
 # pyinstaller
-```pyi-makespec xxx.py -n APP_NAME --onefile ```
+```
+pyi-makespec xxx.py -n APP_NAME --onefile
+ ```
 修改.spec文件后执行
-```pyinstaller APP_NAME.spec ```
+```
+pyinstaller APP_NAME.spec 
+```
 ### .spec example
 ```
 # -*- mode: python -*-
@@ -102,3 +112,4 @@ else:
     basedir = os.path.dirname(os.path.abspath(__file__))
 
 ```
+⚠️当opencv-python版本保持在3.3.0.9时打包成功，在3.1.0.4 or 3.4.0.12时打包失败
