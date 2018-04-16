@@ -23,9 +23,13 @@ from setuptools import setup
 
 APP = ['mainWindow.py']
 
-DATA_FILES = [('resources', ['resources/parkinglot_1_480p.mp4']),
-              ('resources', ['resources/carparks-2018年3月23日11时25分17秒.txt']),
-              ('resources', ['resources/carpark_2018年04月03日15时21分17秒.txt'])]
+def get_resources():
+    data_files = []
+    for file_name in os.listdir('resources'):
+        data_files.append(('resources', [(os.path.join('resources', file_name))])) # Modify 文件目录
+    return data_files
+
+
 OPTIONS = {
     'plist': {
         'CFBundleName': 'APP_NAME',
@@ -40,7 +44,7 @@ OPTIONS = {
 
 setup(
     app=APP,
-    data_files=DATA_FILES,
+    data_files=get_resources(),
     options={'py2app': OPTIONS},
     setup_requires=['py2app'],
 )
