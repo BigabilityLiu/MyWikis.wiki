@@ -1,4 +1,4 @@
-#[MMS with Docker](https://github.com/awslabs/mxnet-model-server/tree/master/docker)
+# [MMS with Docker](https://github.com/awslabs/mxnet-model-server/tree/master/docker)
 
 # Install
 [Get Docker CE for Ubuntu](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/)
@@ -10,8 +10,11 @@
 
 # 常用命令
 `sudo docker ps`查看现在运行中的container
+<br>
 `sudo docker image ls`查看已存在image
+<br>
 `sudo docker image rm -f [image ID]`删除image
+<br>
 
 ## [Commit替换image版本](https://yeasy.gitbooks.io/docker_practice/content/image/commit.html)
 ### run 
