@@ -1,4 +1,4 @@
-# [MMS with Docker](https://github.com/awslabs/mxnet-model-server/tree/master/docker)
+## [MMS with Docker](https://github.com/awslabs/mxnet-model-server/tree/master/docker)
 
 # Install
 [Get Docker CE for Ubuntu](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/)
@@ -18,7 +18,7 @@
 
 ## [Commit替换image版本](https://yeasy.gitbooks.io/docker_practice/content/image/commit.html)
 ### run 
-`sudo docker run -it -p 8080:80 mms_image:v1`
+`sudo docker run -it -p 8080:8080 mms_image:v1`
 ### exec
 1. 执行`sudo docker ps`查看需要修改的container ID
 2. 执行`docker exec -it [container ID] bash`
