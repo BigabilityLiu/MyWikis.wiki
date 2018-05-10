@@ -15,14 +15,14 @@
 <br>
 `sudo docker image rm -f [image ID]`删除image
 <br>
-'sudo service docker start'启动docker服务
+`sudo service docker start`启动docker服务
 <br>
-'sudo service docker stop'停止docker服务
+`sudo service docker stop`停止docker服务
 <br>
-'sudo systemctl status docker.service'查看docker服务状态
+`sudo systemctl status docker.service`查看docker服务状态
 <br>
-####替换镜像为国内源
-在'/etc/docker/daemon.json'文件夹中修改
+#### 替换镜像为国内源
+在`/etc/docker/daemon.json`文件夹中修改
 ```
 {
   "registry-mirrors": ["https://registry.docker-cn.com"]
