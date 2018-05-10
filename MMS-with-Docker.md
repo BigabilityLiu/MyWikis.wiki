@@ -15,6 +15,8 @@
 <br>
 `sudo docker image rm -f [image ID]`删除image
 <br>
+`sudo docker rm -f [container ID]`删除container
+<br>
 `sudo service docker start`启动docker服务
 <br>
 `sudo service docker stop`停止docker服务
