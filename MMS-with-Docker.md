@@ -21,6 +21,14 @@
 <br>
 `sudo systemctl status docker.service`查看docker服务状态
 <br>
+#### docker run 时状态标示
+`加 -d` 运行后，处于Detched（挂起）状态，remove container后 使用`sudo docker ds -l`查看，container不存在
+<br>
+`不加 -d 不加 --rm` 运行后处于实时反馈状态，退出后`sudo docker ds -l`查看，container依然存在
+<br>
+`不加 -d 加--rm` 退出后，使用`sudo docker ds -l`查看，container不存在
+<br>
+一般采用`不加 -d 加--rm`较好
 #### 替换镜像为国内源
 在`/etc/docker/daemon.json`文件夹中修改
 ```
