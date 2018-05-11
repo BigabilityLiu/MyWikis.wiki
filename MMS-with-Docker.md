@@ -51,3 +51,26 @@
 执行`docker commit [选项] <容器ID或容器名> [<仓库名>[<imageName>:<标签或标签>]]`
 <br>
 e.g. `docker commit --author "Liu Xudong <xudong.liu@techcul.com>"  --message "say something here"  09a84f0ea5c3  mms_image:v1`
+
+
+## [MMS with nvidia-docker](https://github.com/NVIDIA/nvidia-docker）
+⚠️本教程基于Debian9的封装Bunsenlab9.2
+### [Installation](https://github.com/nvidia/nvidia-docker/wiki/Installation-(version-2.0))
+#### 安装前需要先修改distributions
+```
+curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | \
+  sudo apt-key add -
+distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | \
+  sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+sudo apt-get update
+```
+因为此时获取到的distrubution=bunsenlabs9.2 ， 而不能正确获取到后面的list，所以这里我们手动修改
+```
+distribution=debian9
+```
+如果`sudo apt-get update`报错也没关系，继续安装nvidia-docker
+```
+sudo apt-get install nvidia-docker2
+sudo pkill -SIGHUP dockerd
+```
