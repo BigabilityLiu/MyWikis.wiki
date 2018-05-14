@@ -53,7 +53,7 @@
 e.g. `docker commit --author "Liu Xudong <xudong.liu@techcul.com>"  --message "say something here"  09a84f0ea5c3  mms_image:v1`
 
 
-## [MMS with nvidia-docker](https://github.com/NVIDIA/nvidia-docker）
+## [MMS with nvidia-docker](https://github.com/NVIDIA/nvidia-docker)
 ⚠️本教程基于Debian9的封装Bunsenlab9.2
 ### [Installation](https://github.com/nvidia/nvidia-docker/wiki/Installation-(version-2.0))
 #### 安装前需要先修改distributions
