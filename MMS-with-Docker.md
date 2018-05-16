@@ -74,3 +74,12 @@ distribution=debian9
 sudo apt-get install nvidia-docker2
 sudo pkill -SIGHUP dockerd
 ```
+### docker启动命令示范
+```
+sudo docker run -it --rm --name mms -p 8989:8989 -v /home/xdliu/Documents/demos/ssd_model_server/:/ssd_model_server mms_image bash -c "mxnet-model-server start --mms-config /ssd_model_server/mms_app_cpu.conf"
+```
+### nvidia-docker启动命令示范
+```
+sudo nvidia-docker run -itd --name mms_gpu -p 8787:8787 -v /home/xdliu/Documents/demos/ssd_model_server/:/ssd_model_server awsdeeplearningteam/mms_gpu 
+sudo nvidia-docker exec mms_gpu bash -c "MXNET_CUDNN_AUTOTUNE_DEFAULT=0 mxnet-model-server start --mms-config /ssd_model_server/mms_app_gpu.conf"
+```
