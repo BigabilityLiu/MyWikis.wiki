@@ -80,6 +80,6 @@ sudo docker run -it --rm --name mms -p 8989:8989 -v /home/xdliu/Documents/demos/
 ```
 ### nvidia-docker启动命令示范
 ```
-sudo nvidia-docker run -it --rm --name mms_gpu -p 8787:8787 -v /home/xdliu/Documents/demos/ssd_model_server/:/ssd_model_server awsdeeplearningteam/mms_gpu 
-sudo nvidia-docker exec mms_gpu bash -c "MXNET_CUDNN_AUTOTUNE_DEFAULT=0 mxnet-model-server start --mms-config /ssd_model_server/mms_app_gpu.conf"
+sudo nvidia-docker run -itd --rm --name mms_gpu -p 8787:8787 mms_image_gpu
+sudo nvidia-docker exec mms_gpu bash -c "MXNET_CUDNN_AUTOTUNE_DEFAULT=0 mxnet-model-server start --mms-config /mxnet_model_server/mms_app_gpu.conf"
 ```
