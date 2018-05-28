@@ -7,3 +7,5 @@
 6. 获取 shader 代码中的变量索引：glGetAttribLocation
 7. 启用 vertex：glEnableVertexAttribArray
 8. 绑定 vertex 坐标值：glVertexAttribPointer
+
+Vclip = Mprojection * Mview * Mmodel * Vlocal
