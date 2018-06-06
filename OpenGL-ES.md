@@ -1,4 +1,4 @@
-[中文翻译软件](https://learnopengl-cn.github.io/)
+[官方文档中文翻译](https://learnopengl-cn.github.io/)
 <br>
 [Ray 视频教学](https://www.youtube.com/playlist?list=PL23Revp-82LL_XoQEiTT6zsgHHrpjr1D9)
 <br>
