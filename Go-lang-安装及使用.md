@@ -5,12 +5,12 @@
 使用`go env`检查go是否安装完成<br>
 `GOROOT` 安装目录<br>
 `GOPATH` 项目目录<br>
-`GOBIN` root目录下的bin目录<br>
+`GOBIN` 可执行文件目录<br>
 例如在ubuntu下，在~/.profile下添加配置
 ```
 export GOROOT=/usr/lib/go-1.7
 export GOPATH=/opt/gocode
-export GOBIN=$GOROOT/bin
+export GOBIN=$GOPATH/bin
 ```
 `source .profile`使生效，有必要的话重启下命令行工具
 
