@@ -10,7 +10,7 @@
 例如在ubuntu下，在~/.profile下添加配置
 ```
 export GOROOT=/usr/lib/go-1.7
-export GOPATH=/opt/gocode
+export GOPATH=/home/xdliu/go
 export GOBIN=$GOPATH/bin
 export PATH=$GOBIN:$PATH 
 ```
@@ -31,5 +31,5 @@ mkdir x
 cd x
 git clone https://github.com/golang/net.git
 ```
-类似的包还有`https://github.com/golang/crypto.git`
+类似的包还有`https://github.com/golang/crypto.git`,手动下载解压到`$GOPATH/src/golang.org/x/`下即可
 
