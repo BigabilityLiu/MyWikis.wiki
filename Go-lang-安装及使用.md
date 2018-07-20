@@ -6,11 +6,13 @@
 `GOROOT` 安装目录<br>
 `GOPATH` 项目目录<br>
 `GOBIN` 可执行文件目录<br>
+`PATH` 把可执行文件目录加入到系统中<br>
 例如在ubuntu下，在~/.profile下添加配置
 ```
 export GOROOT=/usr/lib/go-1.7
 export GOPATH=/opt/gocode
 export GOBIN=$GOPATH/bin
+export PATH=$GOBIN:$PATH 
 ```
 `source .profile`使生效，有必要的话重启下命令行工具
 
