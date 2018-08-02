@@ -9,7 +9,9 @@ brew tap homebrew/science //无用
 brew install hdf5 opencv
 
 # with Python pycaffe needs dependencies built from source
-brew install --build-from-source --with-python -vd protobuf
+//默认安装的protobuf是3.5，make时候出错，所以这里指定安装版本 [error](https://github.com/BVLC/caffe/issues/5078)
+//安装完成后`protoc --version`应该是2.6.1，如果不是执行`brew link -force protobuf260`
+brew install --build-from-source --with-python -vd protobuf260
 brew install --build-from-source -vd boost boost-python3 // 如果使用的是python2，需要修改为boost-python
 # without Python the usual installation suffices
 # brew install protobuf boost
