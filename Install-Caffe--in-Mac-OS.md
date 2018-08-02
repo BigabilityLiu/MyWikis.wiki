@@ -10,9 +10,9 @@ brew install hdf5 opencv
 
 # with Python pycaffe needs dependencies built from source
 brew install --build-from-source --with-python -vd protobuf
-brew install --build-from-source -vd boost boost-python // 如果使用的是python3，需要修改为boost-python3
+brew install --build-from-source -vd boost boost-python3 // 如果使用的是python2，需要修改为boost-python
 # without Python the usual installation suffices
-brew install protobuf boost
+# brew install protobuf boost
 ```
 ## 编译
 下载[caffe 1.0](https://github.com/BVLC/caffe/releases)到本地目录```/Users/techcul/Desktop/A.I./```(大家自行更换)，将caffe添加到环境```export PYTHONPATH=/Users/techcul/Desktop/A.I./caffe/python:$PYTHONPATH```
