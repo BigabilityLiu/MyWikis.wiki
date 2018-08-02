@@ -5,17 +5,23 @@
 ```
 brew install -vd snappy leveldb gflags glog szip lmdb
 # need the homebrew science source for OpenCV and hdf5
-brew tap homebrew/science //无用
+brew tap homebrew/core //science无用
 brew install hdf5 opencv
-
-# with Python pycaffe needs dependencies built from source
-//默认安装的protobuf是3.5，make时候出错，所以这里指定安装版本 [error](https://github.com/BVLC/caffe/issues/5078)
-//安装完成后`protoc --version`应该是2.6.1，如果不是执行`brew link -force protobuf260`
-brew install --build-from-source --with-python -vd protobuf260
-brew install --build-from-source -vd boost boost-python3 // 如果使用的是python2，需要修改为boost-python
-# without Python the usual installation suffices
-# brew install protobuf boost
 ```
+```
+brew install --build-from-source --with-python -vd protobuf260
+```
+> make报错proto protobuf之类
+原因：brew默认安装的protobuf是3.5，需要指定安装版本为2.6.1[github issues](https://github.com/BVLC/caffe/issues/5078)<br>
+安装完成后`protoc --version`应该是2.6.1，如果不是执行`brew link -force protobuf260`
+```
+brew install --build-from-source -vd boost boost-python3 // 如果使用的是python2，需要修改为boost-python
+```
+> make报错`LD -o .build_release/lib/libcaffe.so.1.0.0 ld: library not found for -lboost-python3`<br>
+原因：虽然通过brew已正确安装boost-python3，但是目录下`/usr/local/Cellar/boost-python3/1.67.0_1/lib/libboost_python37.a `和`libboost_python37.dylib`文件名不是所读的文件，所以需要链接别名[github issues](https://github.com/openai/roboschool/issues/118)<br>
+`ln -s /usr/local/lib/libboost_python37.a /usr/local/lib/libboost_python3.a `<br>
+`ln -s /usr/local/lib/libboost_python37.dylib /usr/local/lib/libboost_python3.dylib `
+
 ## 编译
 下载[caffe 1.0](https://github.com/BVLC/caffe/releases)到本地目录```/Users/techcul/Desktop/A.I./```(大家自行更换)，将caffe添加到环境```export PYTHONPATH=/Users/techcul/Desktop/A.I./caffe/python:$PYTHONPATH```
 分别执行
