@@ -2,9 +2,9 @@
 ### 依赖库
 ```
 pip install Flask-User
-pip uninstall bcrypt
-pip uninstall Flask-Mail
-pip uninstall Flask-SQLAlchemy
+pip install bcrypt
+pip install Flask-Mail
+pip install Flask-SQLAlchemy
 ```
 ### Mongodb
 ```
