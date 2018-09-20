@@ -1,4 +1,7 @@
 ## 数据类型
+| 类型          |  (unsigned/signed) char | (unsigned)int | (unsigned) short | (unsigned) long | float | double | long double |
+|---------------|----------------------|---------------|------------------|-----------------|-------|--------|-------------|
+| 存储大小/byte |  1                    | 2或4 | 2                | 4               | 4     | 8      | 10          |
 ## 储存类
 ### auto 
 auto存储类是所有局部变量默认的存储类。
@@ -29,3 +32,11 @@ void func( void ){
 ```
 ### extern
 extern 存储类用于提供一个全局变量，它对所有的程序文件都是可见的引用.extern 是用来在另一个文件中声明一个全局变量或函数。extern 修饰符通常用于当有两个或多个文件共享相同的全局变量或函数的时候
+
+## 字符串
+字符串实际上是使用 null 字符 '' 终止的一维字符数组。因此，一个以 null 结尾的字符串，包含了组成字符串的字符。
+```C
+    char greeting[] = "Hello";
+    printf("%d", sizeof(greeting)/sizeof(char)); // 6
+```
+因为字符串是一个数组，不是基本类型，所以不可以通过`=`复制，只能通过strcpy，例如：`strcpy(greeting, "C Programming");`
