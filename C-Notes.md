@@ -40,16 +40,26 @@ extern 存储类用于提供一个全局变量，它对所有的程序文件都�
     printf("%d", sizeof(greeting)/sizeof(char)); // 6
 ```
 因为字符串是一个数组，不是基本类型，所以不可以通过`=`复制，只能通过strcpy，例如：`strcpy(greeting, "C Programming");`
+
+## 指针 函数返回数组
+因为数组不是基本类型，函数不能直接返回数组，只能返回该数组指针；
+```C
+int * getArray(int length){
+    int *array;
+    array = (int *)malloc(length*sizeof(int));
+    for (int i=0; i<length; i++) {
+        array[i] = i;
+    }
+    return array;
+};
+
+int main(int argc, const char * argv[]) {
+    int *a = getArray(20);
+}
+```
 ## 内存管理
 [CSND深入理解C语言内存管理](https://blog.csdn.net/lovemysea/article/details/79338678)
 ```C
-//
-//  main.c
-//  CTutorial
-//
-//  Created by 刘大本事 on 2018/9/19.
-//  Copyright © 2018年 刘大本事. All rights reserved.
-//
 
 #include <stdio.h>
 #include <stdlib.h>
