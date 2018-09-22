@@ -164,8 +164,9 @@ void afunc(void) {
 //Program ended with exit code: 0
 
 ```
-⚠️ 按照图示，bss_var 应该大鱼level的位置，但是没有
+⚠️ 按照图示，bss_var 应该大于level的位置，在Linux上正确，但在MacOS上不正确
 ![结果图示](https://images2015.cnblogs.com/blog/806053/201707/806053-20170723012539965-796179889.png)
+<br>
 ⚠️ 这个在运行时应该会报错EDOM，但是在Mac OS环境下没有！
 ```C
 #include <stdio.h>
