@@ -164,3 +164,30 @@ void afunc(void) {
 //Program ended with exit code: 0
 
 ```
+⚠️ 按照图示，bss_var 应该大鱼level的位置，但是没有
+![结果图示](https://images2015.cnblogs.com/blog/806053/201707/806053-20170723012539965-796179889.png)
+⚠️ 这个在运行时应该会报错EDOM，但是在Mac OS环境下没有！
+```C
+#include <stdio.h>
+#include <errno.h>
+#include <math.h>
+
+int main()
+{
+    double val;
+    
+    errno = 0;
+    val = sqrt(-10);
+    if(errno == EDOM)
+    {
+        printf("Invalid value \n");
+    }
+    else
+    {
+        printf("Valid value\n");
+    }
+    
+    return 0;
+}
+
+```
