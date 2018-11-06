@@ -1,8 +1,8 @@
-
-## 数据类型
+# Variables and types
+C++大小写敏感
 | 类型          |  (unsigned/signed) char | (unsigned)int | (unsigned) short | (unsigned) long | float | double | long double |
 |---------------|----------------------|---------------|------------------|-----------------|-------|--------|-------------|
-| 存储大小/byte |  1                    | 2或4 | 2                | 4               | 4     | 8      | 10          |
+| 存储大小/byte |  >=1                    | >=2(或4) | >=2                | >=4               | 4     | 8      | 10          |
 
 # Array
 ## built-in array
