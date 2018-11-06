@@ -34,6 +34,27 @@ int main(int argc, const char * argv[]) {
     return 0;
 }
 ```
+# Flow Control
+goto
+```
+#include <iostream>
+#include <string>
+#include <sstream>
+using namespace std;
+int main(int argc, const char * argv[]) {
+    int n =10;
+mylabel:
+    cout << n << ", ";
+    
+    n --;
+    if (n > 0) {
+        goto mylabel;
+    }
+    cout << "liftoff!\n";
+    return 0;
+}
+```
+switch 的case后要加break，不然往下继续case
 # Array
 ## built-in array
 In C++, it is not possible to pass the entire block of memory represented by an array to a function directly as an argument. But what can be passed instead is its address. In practice, this has almost the same effect, and it is a much faster and more efficient operation.
