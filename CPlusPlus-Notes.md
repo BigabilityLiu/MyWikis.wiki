@@ -1,3 +1,9 @@
+
+## 数据类型
+| 类型          |  (unsigned/signed) char | (unsigned)int | (unsigned) short | (unsigned) long | float | double | long double |
+|---------------|----------------------|---------------|------------------|-----------------|-------|--------|-------------|
+| 存储大小/byte |  1                    | 2或4 | 2                | 4               | 4     | 8      | 10          |
+
 # Array
 ## built-in array
 In C++, it is not possible to pass the entire block of memory represented by an array to a function directly as an argument. But what can be passed instead is its address. In practice, this has almost the same effect, and it is a much faster and more efficient operation.
