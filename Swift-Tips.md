@@ -1,9 +1,9 @@
-###ASCII码与String的转换
+### ASCII码与String的转换
 ```swift
 String(UnicodeScalar(65)!)//A
 Array("ABC".utf8)//[65,66,67]
 ```
-###函数参数传入指针
+### 函数参数传入指针
 ```swift
 func increment(inout value: Int) {
     value++
@@ -13,7 +13,7 @@ var m = 10
 increment(&m)
 m//m的值变为11
 ```
-###KVO的简单使用
+### KVO的简单使用
 被监控的类，需要加dynamic
 ```swift
 class MyKVO: NSObject {
@@ -52,13 +52,4 @@ class MyKVO: NSObject {
     @IBAction func sliderValueChanged(_ sender: UISlider) {
         self.sliderValueLabel.text = "\(sender.value * 100.0)"
     }
-```
-####方法的默认参数
-```swift
-//如果在给方法的参数添加一个默认值的话
-func changeFlight(to data: FlightData,animated: Bool = false) {}
-//在调用的时候就可以有两种方法
-changeFlight(to: londonToParis)
-changeFlight(to: londonToParis, animated: true)
-//避免了把方法写两遍
 ```
