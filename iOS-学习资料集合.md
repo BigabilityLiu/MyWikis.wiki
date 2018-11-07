@@ -1,7 +1,5 @@
 ## 地图SDK
 [Raywenderlich Overlay View](https://www.raywenderlich.com/87008/overlay-views-mapkit-swift-tutorial)
-### Swift 3.0版本更新
-http://www.jianshu.com/p/cbd650c9daad
 
 ## 多线程
 [Raywenderlich](https://www.raywenderlich.com/148513/grand-central-dispatch-tutorial-swift-3-part-1)
@@ -54,34 +52,3 @@ http://www.jianshu.com/p/cbd650c9daad
 [Swift版](http://www.jianshu.com/p/491b50cb19cb/comments/1615711)
 <br>
 [文顶顶博客](http://www.cnblogs.com/wendingding/p/3779155.html)
-
-### 集成系统通讯录
-[Raywenderlich](https://www.raywenderlich.com/97936/address-book-tutorial-swift-ios)
-<br>
-[OC版ABPeoplePickerNavigationControllerDelegate](http://www.cnblogs.com/pretty-guy/p/4253646.html)
-```swift
-import AddressBook
-import AddressBookUI
-let pickVC = ABPeoplePickerNavigationController()
-            pickVC.peoplePickerDelegate = self
-            self.presentViewController(pickVC, animated: true, completion: nil)
-extension PetBookViewController: ABPeoplePickerNavigationControllerDelegate{
-    //当进入联系人列表，点击联系人时候触发
-    func peoplePickerNavigationController(peoplePicker: ABPeoplePickerNavigationController, didSelectPerson person: ABRecord) {
-        let name = ABRecordCopyValue(person, kABPersonFirstNameProperty).takeRetainedValue() as! String
-        print(name)
-    }
-    //遇到unmanged<>就用.takeRetainedValue()
-    //当进入联系人详情页面，点击词条时候触发
-    func peoplePickerNavigationController(peoplePicker: ABPeoplePickerNavigationController, didSelectPerson person: ABRecord, property: ABPropertyID, identifier: ABMultiValueIdentifier) {
-        //获取被点击者的名字
-        let name = ABRecordCopyValue(person, kABPersonFirstNameProperty).takeRetainedValue() as! String
-        print(name)
-        //获取被点击者的电话
-        let phoneNo = ABRecordCopyValue(person, kABPersonPhoneProperty).takeRetainedValue()
-        let index = ABMultiValueGetIndexForIdentifier(phoneNo, identifier)
-        let phone = ABMultiValueCopyValueAtIndex(phoneNo, index).takeRetainedValue() as! String
-        print(phone)
-    }
-}
-```
