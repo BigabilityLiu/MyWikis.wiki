@@ -120,6 +120,36 @@ for (int i = 0; i < 6; i++) {
     cout << elem << '\n';
 ```
 ### [区别介绍stackoverflow](https://stackoverflow.com/questions/33319739/why-arent-built-in-arrays-safe)
+# Pointers
+## Pointers to functions
+```C
+#include <iostream>
+using namespace std;
+
+int addition (int a, int b)
+{ return (a+b); }
+
+int subtraction (int a, int b)
+{ return (a-b); }
+
+int operation (int x, int y, int (*functocall)(int,int))
+{
+  int g;
+  g = (*functocall)(x,y);
+  return (g);
+}
+
+int main ()
+{
+  int m,n;
+  int (*minus)(int,int) = subtraction;
+
+  m = operation (7, 5, addition);
+  n = operation (20, m, minus);
+  cout <<n;
+  return 0;
+}
+```
 # Character sequences & string
 ```C
 char myntcs[] = "some text";
