@@ -120,6 +120,15 @@ for (int i = 0; i < 6; i++) {
     cout << elem << '\n';
 ```
 ### [区别介绍stackoverflow](https://stackoverflow.com/questions/33319739/why-arent-built-in-arrays-safe)
+
+# Character Sequences & string
+```C
+char myntcs[] = "some text";
+string mystring = myntcs;  // convert c-string to string
+cout << mystring;          // printed as a library string
+cout << mystring.c_str();  // printed as a c-string 
+
+```
 # Pointers
 ## Pointers to functions
 ```C
@@ -150,11 +159,35 @@ int main ()
   return 0;
 }
 ```
-# Character sequences & string
+# Dynamic memory
+new和delete的基本使用
 ```C
-char myntcs[] = "some text";
-string mystring = myntcs;  // convert c-string to string
-cout << mystring;          // printed as a library string
-cout << mystring.c_str();  // printed as a c-string 
+#include <iostream>
+#include <cstdlib>
 
+using namespace std;
+
+int main(int argc, const char * argv[]) {
+    
+    int i=5, n;
+    int *p;
+    // nothrow 表示内存不足时不抛出异常
+    p = new (nothrow) int[i];
+    
+    if (p == nullptr) {
+        cout << " Error: No Meremory could be allocated.";
+    }else{
+        for (n = 0; n < i; n++) {
+            p[n] = n;
+        }
+        for (n = 0; n < i; n++) {
+            cout << p[n] << " " ;
+        }
+        cout << endl;
+        // 删除内存
+        delete [] p;
+    }
+    return 0;
+}
 ```
+⚠️C语言<stdlib.h>中的malloc, calloc, realloc and free方法, 在C++中被概述在 <cstdlib>中，不应该于new delete混用
