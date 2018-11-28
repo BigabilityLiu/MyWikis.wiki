@@ -52,7 +52,7 @@ setup(
 ```
 # pyinstaller
 ```
-pyi-makespec xxx.py -n APP_NAME --onefile
+pyi-makespec xxx.py -n APP_NAME --onefile --windowed
  ```
 修改.spec文件后执行
 ```
