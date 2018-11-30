@@ -1,3 +1,82 @@
+
+# pyinstaller
+```
+pyi-makespec xxx.py -n APP_NAME --onefile --windowed
+ ```
+修改.spec文件后执行
+```
+pyinstaller APP_NAME.spec 
+```
+### .spec example
+[spec-files](https://pyinstaller.readthedocs.io/en/latest/spec-files.html#adding-files-to-the-bundle)
+```
+# -*- mode: python -*-
+import os
+import platform
+
+block_cipher = None
+
+def get_resources():
+    data_files = []
+    for file_name in os.listdir('resources'):
+        data_files.append((os.path.join('resources', file_name), 'resources')) # Modify 文件目录
+    return data_files
+
+a = Analysis(['helloworld.py'],
+             pathex=['/Users/techcul/Desktop/Demos/testApp'],
+             binaries=[],
+             datas=get_resources(), # Modify
+             hiddenimports=[],
+             hookspath=[],
+             runtime_hooks=[],
+             excludes=[],
+             win_no_prefer_redirects=False,
+             win_private_assemblies=False,
+             cipher=block_cipher)
+pyz = PYZ(a.pure, a.zipped_data,
+             cipher=block_cipher)
+exe = EXE(pyz,
+          a.scripts,
+          a.binaries,
+          a.zipfiles,
+          a.datas,
+          name='HelloWorld',
+          debug=False,
+          strip=False,
+          upx=True,
+          runtime_tmpdir=None,
+          console=True )
+
+# Modify
+info_plist = {'addition_prop': 'additional_value'}
+app = BUNDLE(exe,
+                 name='HelloWorld.app',
+                 bundle_identifier=None,
+                 info_plist=info_plist
+                )    
+    
+```
+在入口文件中修改文件目录，取得文件资源时候，通过basedir路径取得
+```
+is_frozen = getattr(sys, 'frozen', False)
+frozen_temp_path = getattr(sys, '_MEIPASS', '')
+if is_frozen:
+    basedir = frozen_temp_path
+else:
+    basedir = os.path.dirname(os.path.abspath(__file__))
+
+```
+⚠️当opencv-python版本保持在3.3.0.9时打包成功，在3.1.0.4 or 3.4.0.12时打包失败
+<br>
+⚠️部分转换为中文格式字符串时，可能会为空字符串。例如datetime.datetime.now().strftime("%Y年%m月%d日 %H:%M:%S")时空字符串，改为("%Y-%m-%d %H:%M:%S")则通过
+<br>
+⚠️如果项目用到Keras，需要隐藏引入
+```
+from PyInstaller.utils.hooks import collect_submodules
+# 修改Analysis hiddenimports
+hiddenimports=collect_submodules('h5py')  # Modify
+```
+⚠️引入PIL pillow库时，会有问题，暂未解决
 # py2app
 ```
 py2applet --make-setup xxx.py
@@ -50,70 +129,3 @@ setup(
 )
 
 ```
-# pyinstaller
-```
-pyi-makespec xxx.py -n APP_NAME --onefile --windowed
- ```
-修改.spec文件后执行
-```
-pyinstaller APP_NAME.spec 
-```
-### .spec example
-```
-# -*- mode: python -*-
-import os
-import platform
-
-block_cipher = None
-
-def get_resources():
-    data_files = []
-    for file_name in os.listdir('resources'):
-        data_files.append((os.path.join('resources', file_name), 'resources')) # Modify 文件目录
-    return data_files
-
-a = Analysis(['helloworld.py'],
-             pathex=['/Users/techcul/Desktop/Demos/testApp'],
-             binaries=[],
-             datas=get_resources(), # Modify
-             hiddenimports=[],
-             hookspath=[],
-             runtime_hooks=[],
-             excludes=[],
-             win_no_prefer_redirects=False,
-             win_private_assemblies=False,
-             cipher=block_cipher)
-pyz = PYZ(a.pure, a.zipped_data,
-             cipher=block_cipher)
-exe = EXE(pyz,
-          a.scripts,
-          a.binaries,
-          a.zipfiles,
-          a.datas,
-          name='HelloWorld',
-          debug=False,
-          strip=False,
-          upx=True,
-          runtime_tmpdir=None,
-          console=True )
-
-# Modify
-if platform.system() == 'Darwin':
-    info_plist = {'addition_prop': 'additional_value'}
-    app = BUNDLE(exe,
-                 name='HelloWorld.app',
-                 bundle_identifier=None,
-                 info_plist=info_plist
-                )
-```
-在入口文件中修改文件目录
-```
-is_frozen = getattr(sys, 'frozen', False)
-frozen_temp_path = getattr(sys, '_MEIPASS', '')
-if is_frozen:
-    basedir = frozen_temp_path
-else:
-    basedir = os.path.dirname(os.path.abspath(__file__))
-
-```
-⚠️当opencv-python版本保持在3.3.0.9时打包成功，在3.1.0.4 or 3.4.0.12时打包失败
